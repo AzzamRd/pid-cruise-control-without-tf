@@ -20,7 +20,21 @@ Mengacu pada instruksi tugas yang disampaikan di grup mata kuliah (29/11/2026):
 
 ---
 
-## 2. Identitas Topik Kelompok (Poin 3)
+## 2. Identitas Anggota & Topik Kelompok (Poin 3)
+
+### A. Daftar Anggota Kelompok (7 Mahasiswa)
+
+| No | NIM | Nama Mahasiswa |
+| :---: | :---: | :--- |
+| 1 | `182241052` | **Caroline Putri Kadri** |
+| 2 | `182241015` | **Naufal Lutfian Hakim** |
+| 3 | `182241043` | **Hendra Maulana** |
+| 4 | `182231066` | **Fahrunnisak Lailatul Isnaini** |
+| 5 | `182241038` | **Dina Renanti Sitompul** |
+| 6 | `182241025` | **Dwi Safaatin** |
+| 7 | `182221041` | **Muhammad Azzam Rahmadani** |
+
+### B. Topik Aplikasi Kelompok
 
 Berdasarkan tabel pembagian topik kelompok, kelompok ini mendapatkan **Topik Nomor 3** dengan spesifikasi komponen kendali sebagai berikut:
 
@@ -215,3 +229,16 @@ Sesuai arahan bahwa penugasan boleh dieksplorasi dengan media apa saja dan dijad
    * **Hari 1–2:** Finalisasi materi konsep langkah-langkah *model-free PID*, skrip/simulasi interaktif *Cruise Control*, dan uji skenario gangguan (tanjakan, beban, gesekan).
    * **Hari 3:** Penyusunan slide presentasi dan gladi resik penyampaian tim.
    * **Hari 4–5:** Konfirmasi jadwal kelonggaran kelompok untuk presentasi di minggu ini.
+
+### Saran Pembagian Bagian Materi & Presentasi (7 Anggota)
+Agar seluruh anggota memiliki porsi pemahaman dan penyampaian yang merata saat presentasi minggu ini, pembagian topik bahasan dapat diatur sebagai berikut (bersifat opsional/dapat disesuaikan kesepakatan tim):
+
+| Bagian Presentasi | Fokus Bahasan |
+| :--- | :--- |
+| **1. Pembuka & Latar Belakang** | Mengapa di dunia nyata fungsi transfer Laplace $G(s)$ sering tidak diketahui (non-linearitas & gangguan *time-varying*), serta konsep dasar *Black-Box PID*. |
+| **2. Identifikasi Arsitektur *Cruise Control*** | Penjelasan komponen sistem Topik 3: Target `1500 RPM`, *Rotary Encoder/Tachometer*, *Driver Motor/Throttle Gas*, serta gangguan tanjakan/gesekan/beban. |
+| **3. Langkah 1–2 Operasional (*Open-Loop Check*)** | Pemetaan sinyal $r(t), e(t), u(t), y(t)$ dan uji respon terbuka awal untuk memeriksa polaritas, jeda waktu (*delay*), dan derau sensor. |
+| **4. Langkah 3A (*Tuning Trial & Error*)** | Metode penalaan manual terarah ($K_p \to K_i \to K_d$) mengikuti pedoman efek parameter PID tanpa harus tahu persamaan Laplace. |
+| **5. Langkah 3B–C (*Ziegler-Nichols Empiris*)** | Konsep penalaan eksperimental *Open-Loop Reaction Curve* ($L, T$) dan *Closed-Loop Ultimate Gain* ($K_u, T_u$). |
+| **6. Langkah 4 & Implementasi Digital** | Diskretisasi PID ke mikrokontroler ($T_s$), proteksi saturasi, *anti-windup*, dan peran spesifik P, I, D saat menghadapi tanjakan pada `1500 RPM`. |
+| **7. Demo Simulasi & Kesimpulan** | Demonstrasi langsung grafik respon kecepatan motor/`1500 RPM` saat diberi gangguan tanjakan/beban serta rangkuman kesimpulan. |
