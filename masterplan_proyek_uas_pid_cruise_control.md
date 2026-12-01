@@ -30,25 +30,24 @@ Agar seluruh aset, kode simulasi, dan bahan presentasi rapi mengikuti standar re
 
 ```text
 03_proyek_cbl/uas/
+├── README.md                                       <-- Panduan ruang kerja & alur data
 ├── tugas_pid_tanpa_fungsi_alih_cruise_control.md   <-- Spesifikasi tugas, topik, & konsep dasar
 ├── masterplan_proyek_uas_pid_cruise_control.md     <-- Dokumen masterplan & jadwal tim (file ini)
 │
-├── kode/                                           <-- Skrip Python eksperimen & penghasil grafik
-│   ├── simulasi_cruise_control_blackbox.py         (Simulasi model plant tersembunyi, tuning empiris & gangguan)
-│   └── aset_grafik/                                (Grafik 300 DPI: Bump Test, Tuning P/PI/PD/PID, Tanjakan)
+├── dataset/                                        <-- Data mentah & log eksperimen (.csv / .json)
+│   └── (bump test Kurva S, data Ku/Tu, log gangguan tanjakan)
+│
+├── kode/                                           <-- Skrip Python eksperimen, C++/Arduino, & aset grafik
+│   └── (simulasi_cruise_control_blackbox.py, pid_arduino.ino, grafik 300 DPI)
 │
 ├── simulasi/                                       <-- Media Eksplorasi Utama: Web App Interaktif
-│   ├── index.html                                  (Dashboard visual mobil/motor 1500 RPM + Slider PID)
-│   ├── style.css
-│   ├── app.js                                      (Mesin fisika non-linear tersembunyi + kontroler PID diskrit)
-│   └── run_simulasi.sh
+│   └── (index.html, style.css, app.js, run_simulasi.sh)
 │
-├── presentasi/                                     <-- Bahan tayang presentasi minggu ini
-│   ├── slide_pid_cruise_control.pptx / .pdf        (Deck presentasi 7 bagian)
-│   └── build_pptx.py                               (Opsional generator otomatis PPTX)
+├── laporan/                                        <-- Penulisan naskah laporan (.tex / .pdf / .md)
 │
-└── laporan/                                        <-- Dokumen naskah pendukung (Markdown / LaTeX PDF)
-    └── ringkasan_eksekutif_uas.md / .tex
+├── presentasi/                                     <-- Bahan tayang presentasi minggu ini (.pptx / .pdf)
+│
+└── referensi/                                      <-- Jurnal, datasheet sensor/aktuator, & rujukan luar
 ```
 
 ---
