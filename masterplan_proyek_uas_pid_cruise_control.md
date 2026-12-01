@@ -106,15 +106,12 @@ gantt
 
 ### Rincian Aktivitas & Output per Fase
 
-#### Fase 1: Finalisasi Konsep & Pembagian Tim *(Selasa, 1 Desember 2026)*
+#### Fase 1: Finalisasi Konsep, Referensi, & Spesifikasi Uji *(Selasa, 1 Desember 2026 — Selesai secara Teknis, Tinggal Konfirmasi Grup WA)*
 * **Aktivitas:**
-  1. Koordinasi grup WA: konfirmasi pembagian peran 7 anggota dan kesepakatan jadwal kelonggaran untuk presentasi.
-  2. Menyetujui alur konseptual 4 langkah utama:
-     * Mengapa tanpa fungsi transfer Laplace?
-     * Langkah 1–2: Pemetaan *Black-Box* & *Bump Test*.
-     * Langkah 3: Penalaan empiris (*Trial & Error* + Ziegler-Nichols Tipe 1 & 2).
-     * Langkah 4: Diskretisasi digital + *Anti-Windup* + Uji gangguan tanjakan (`1500 RPM`).
-* **Output:** Kesepakatan jadwal presentasi & pembagian bagian kerja terkonfirmasi.
+  1. Menyusun referensi teori *model-free PID*, rumus empiris (Slide 25, Z-N Tipe 1 & 2), dan prinsip fisis komponen Topik #3 $\to$ [01_referensi_pid_model_free_dan_komponen.md](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/referensi/01_referensi_pid_model_free_dan_komponen.md).
+  2. Mengunci 4 skenario eksperimen standar `1500 RPM`, metrik evaluasi, dan template pesan koordinasi WA $\to$ [02_spesifikasi_skenario_uji_1500rpm.md](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/referensi/02_spesifikasi_skenario_uji_1500rpm.md).
+  3. Koordinasi grup WA: mengirim template pembagian peran 7 anggota & mendata jadwal kelonggaran untuk presentasi minggu ini.
+* **Output:** Paket referensi & spesifikasi uji Fase 1 rampung; siap masuk Fase 2 (`kode/` & `simulasi/`).
 
 #### Fase 2: Pembangunan Simulator & Grafik Eksperimental *(Rabu – Kamis, 2–3 Desember 2026)*
 * **Aktivitas:**
