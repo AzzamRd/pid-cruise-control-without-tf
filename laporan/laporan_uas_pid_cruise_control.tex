@@ -1,0 +1,726 @@
+\documentclass[12pt,a4paper]{report}
+
+% ==============================================================================
+% PAKET DASAR, TIPOGRAFI & BAHASA
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{
+    top=2.8cm,
+    bottom=2.8cm,
+    left=3.2cm,
+    right=2.5cm
+}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+
+% ==============================================================================
+% PALET WARNA & STYLING
+% ==============================================================================
+\definecolor{primaryblue}{RGB}{18, 52, 86}
+\definecolor{secondaryblue}{RGB}{30, 90, 140}
+\definecolor{unairblue}{RGB}{0, 51, 102}
+\definecolor{unairgold}{RGB}{218, 165, 32}
+\definecolor{boxbg}{RGB}{246, 250, 254}
+\definecolor{boxborder}{RGB}{170, 198, 224}
+\definecolor{codegreen}{rgb}{0,0.52,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codepurple}{rgb}{0.52,0,0.75}
+\definecolor{codebg}{rgb}{0.97,0.98,0.99}
+
+\lstdefinestyle{cstyle}{
+    backgroundcolor=\color{codebg},
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{primaryblue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=6pt,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{boxborder}
+}
+\lstset{style=cstyle}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    citecolor=secondaryblue,
+    urlcolor=secondaryblue,
+    pdftitle={Laporan Tugas UAS Sistem Pengaturan - PID Tanpa Fungsi Transfer (Cruise Control 1500 RPM)},
+    pdfauthor={Kelompok Topik 3 - S1 Fisika Universitas Airlangga}
+}
+
+% ==============================================================================
+% FORMAT JUDUL BAB & HEADER
+% ==============================================================================
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering\Large}
+  {\MakeUppercase{\chaptertitlename\ \thechapter}}
+  {0.5ex}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-12pt}{22pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}
+  {\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Sistem Pengaturan I (FIE 308)}}
+\fancyhead[R]{\footnotesize\textit{Kelompok Topik 3 --- Cruise Control 1500 RPM}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\newtcolorbox{theoribox}[1][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=secondaryblue!75!black,
+    coltitle=white,
+    colbacktitle=secondaryblue!90!black,
+    fonttitle=\bfseries\small,
+    arc=2.5mm,
+    boxrule=0.8pt,
+    title={#1}
+}
+
+\newtcolorbox{importantbox}[1][]{
+    enhanced,
+    breakable,
+    colback=red!3!white,
+    colframe=red!70!black,
+    coltitle=white,
+    colbacktitle=red!80!black,
+    fonttitle=\bfseries\small,
+    arc=2.5mm,
+    boxrule=0.8pt,
+    title={#1}
+}
+
+\begin{document}
+
+% ==============================================================================
+% HALAMAN SAMPUL (COVER)
+% ==============================================================================
+\begin{titlepage}
+\begin{center}
+    \singlespacing
+    {\fontsize{14pt}{16pt}\selectfont\textbf{LAPORAN TUGAS PROYEK UJIAN AKHIR SEMESTER (UAS)}}\\[2mm]
+    {\fontsize{14pt}{17pt}\selectfont\textbf{\color{primaryblue}SISTEM PENGATURAN I (FIE 308)}}\\[6mm]
+
+    \rule{\textwidth}{1.5pt}\\[4mm]
+    {\fontsize{13.5pt}{17.5pt}\selectfont\textbf{KONSEP, LANGKAH-LANGKAH PENALAAN EMPIRIS, DAN APLIKASI SISTEM KONTROL PID TANPA PERSAMAAN LAPLACE FUNGSI TRANSFER PADA PENGATURAN KECEPATAN MOTOR / \textit{CRUISE CONTROL} (1500 RPM)}}\\[3mm]
+    \rule{\textwidth}{1.5pt}\\[8mm]
+
+    % Segel Akademis S1 Fisika UNAIR (TikZ)
+    \begin{tikzpicture}[scale=0.9]
+        \draw[line width=2.2pt, unairblue] (0,0) circle (1.75cm);
+        \draw[line width=1.1pt, unairgold] (0,0) circle (1.58cm);
+        \fill[unairblue!8] (0,0) circle (1.55cm);
+        \node at (0, 0.55) {\fontsize{18pt}{20pt}\selectfont\textbf{\color{unairblue}$\mathbf{\Psi}$}};
+        \draw[line width=1.1pt, unairgold] (-0.95, 0.05) -- (0.95, 0.05);
+        \node at (0, -0.32) {\fontsize{8.5pt}{10pt}\selectfont\textbf{\color{primaryblue}S1 FISIKA}};
+        \node at (0, -0.68) {\fontsize{7.2pt}{8.5pt}\selectfont\textbf{\color{unairblue}FST UNAIR}};
+        \node at (0, -1.02) {\fontsize{6.8pt}{8pt}\selectfont\textbf{\color{unairgold}1954}};
+    \end{tikzpicture}\\[7mm]
+
+    {\fontsize{10.5pt}{13pt}\selectfont\textbf{Dosen Pengampu:}}\\[1mm]
+    {\fontsize{10.5pt}{13pt}\selectfont Dr.\ Imam Sapuan, M.Si.\ \&\ Yhosep Gita Yhun Yhuwana, M.Si.}\\[6mm]
+
+    {\fontsize{10.5pt}{13pt}\selectfont\textbf{Disusun Oleh: KELOMPOK TOPIK 3 (KECEPATAN MOTOR / \textit{CRUISE CONTROL})}}\\[2mm]
+    \small
+    \begin{tabular}{ll}
+        \textbf{Caroline Putri Kadri}          & NIM.\ 182241052 \\
+        \textbf{Naufal Lutfian Hakim}          & NIM.\ 182241015 \\
+        \textbf{Hendra Maulana}                & NIM.\ 182241043 \\
+        \textbf{Fahrunnisak Lailatul Isnaini}  & NIM.\ 182231066 \\
+        \textbf{Dina Renanti Sitompul}         & NIM.\ 182241038 \\
+        \textbf{Dwi Safaatin}                  & NIM.\ 182241025 \\
+        \textbf{Muhammad Azzam Rahmadani}      & NIM.\ 182221041 \\
+    \end{tabular}
+
+    \vfill
+    {\fontsize{11.5pt}{14pt}\selectfont\textbf{PROGRAM STUDI S1 FISIKA --- DEPARTEMEN FISIKA}}\\[1mm]
+    {\fontsize{11.5pt}{14pt}\selectfont\textbf{FAKULTAS SAINS DAN TEKNOLOGI --- UNIVERSITAS AIRLANGGA}}\\[1mm]
+    {\fontsize{11.5pt}{14pt}\selectfont\textbf{SURABAYA --- DESEMBER 2026}}
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% HALAMAN ROMAWI: IDENTITAS, DAFTAR ISI, RINGKASAN
+% ==============================================================================
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\chapter*{IDENTITAS KELOMPOK DAN SPESIFIKASI TOPIK}
+\addcontentsline{toc}{chapter}{IDENTITAS KELOMPOK DAN SPESIFIKASI TOPIK}
+
+Laporan ini disusun untuk memenuhi penugasan akhir mata kuliah \textbf{Sistem Pengaturan I (FIE 308)} mengenai \textit{konsep, langkah-langkah, dan penggunaan sistem kontrol PID pada suatu proses yang tidak diketahui persamaan Laplace Fungsi Transfer-nya}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|c|p{6.2cm}|}
+\hline
+\textbf{No} & \textbf{Nama Mahasiswa} & \textbf{NIM} & \textbf{Fokus Peran Kerja \& Bagian Presentasi} \\ \hline
+1 & Fahrunnisak Lailatul Isnaini & 182231066 & Koordinator jadwal \& pembuka: konsep PID, kelemahan ON-OFF, aplikasi nyata, \& urgensi \textit{model-free PID}. \\ \hline
+2 & Caroline Putri Kadri & 182241052 & Arsitektur Topik 3: diagram blok \textit{Cruise Control} (\texttt{1500 RPM}), sensor, aktuator, \& gangguan. \\ \hline
+3 & Naufal Lutfian Hakim & 182241015 & Langkah 1--2: pemetaan \textit{black-box} \& uji \textit{Open-Loop Bump Test} (Kurva Reaksi S). \\ \hline
+4 & Dina Renanti Sitompul & 182241038 & Langkah 3A: penalaan manual \textit{Trial \& Error} ($K_p \to K_i \to K_d$) berpedoman Slide 25. \\ \hline
+5 & Dwi Safaatin & 182241025 & Langkah 3B--C: metode empiris \textit{Ziegler-Nichols} Tipe 1 ($L, T, K$) \& Tipe 2 ($K_u, T_u$). \\ \hline
+6 & Hendra Maulana & 182241043 & Langkah 4: diskretisasi mikrokontroler ($T_s$), \textit{Anti-Windup}, kode Arduino, \& tata letak slide. \\ \hline
+7 & Muhammad Azzam Rahmadani & 182221041 & Simulasi Python \textit{black-box}, simulator web interaktif (\textit{live demo}), \& integrasi laporan. \\ \hline
+\end{tabular}%
+}
+\caption{Daftar anggota dan distribusi fokus peran Kelompok Topik 3.}
+\label{tab:identitas_tim}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|l|l|l|l|p{4.3cm}|}
+\hline
+\textbf{No} & \textbf{Aplikasi / Sistem} & \textbf{Target (\textit{Set Point})} & \textbf{Sensor (\textit{Feedback})} & \textbf{Aktuator} & \textbf{Gangguan (\textit{Disturbance})} \\ \hline
+\textbf{3} & \textbf{Kecepatan Motor / \textit{Cruise Control}} & Putaran stabil (misal \texttt{1500 RPM}) & \textit{Rotary Encoder} / \textit{Tachometer} & \textit{Driver} motor / \textit{Throttle} gas & Tanjakan jalan, gesekan, dan beban berat terus berubah. \\ \hline
+\end{tabular}%
+}
+\caption{Spesifikasi resmi Topik Nomor 3 yang menjadi objek studi kasus kelompok.}
+\label{tab:spesifikasi_topik}
+\end{table}
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+% ==============================================================================
+% RINGKASAN EKSEKUTIF
+% ==============================================================================
+\chapter*{RINGKASAN EKSEKUTIF}
+\addcontentsline{toc}{chapter}{RINGKASAN EKSEKUTIF}
+
+\noindent
+Dalam perkuliahan teori sistem pengaturan klasik, perancangan kontroler PID umumnya diawali dari fungsi alih domain Laplace $G(s)$ yang sudah diketahui secara eksak untuk menurunkan fungsi alih lingkar tertutup $T(s)$ dan mengevaluasi kestabilannya secara aljabar. Namun, pada lebih dari $90\%$ aplikasi teknik dan industri di dunia nyata, persamaan Laplace $G(s)$ dari proses fisik (\textit{plant}) tidak pernah diketahui secara pasti akibat non-linearitas, jeda waktu (\textit{dead time}), serta parameter yang terus berubah terhadap waktu (\textit{time-varying}).
+
+Laporan ini memaparkan secara sistematis konsep, langkah-langkah operasional, dan implementasi nyata sistem kontrol PID tanpa persamaan Laplace Fungsi Transfer (\textit{model-free / black-box PID}) dengan studi kasus \textbf{Pengaturan Kecepatan Motor / \textit{Cruise Control}} pada target putaran \texttt{1500 RPM}, menggunakan sensor \textit{Rotary Encoder/Tachometer}, aktuator \textit{Driver Motor/Throttle Gas} (\texttt{0--100\%}), serta menghadapi gangguan tanjakan jalan, gesekan, dan beban berat yang berubah-ubah.
+
+Untuk membuktikan efektivitas pendekatan tanpa model Laplace, dibangun sebuah lingkungan simulasi \textit{hidden black-box} berbasis Python dan simulator web interaktif di mana kontroler PID dibuat $100\%$ buta terhadap persamaan internal \textit{plant}. Hasil pengujian empiris melalui empat skenario standar menunjukkan:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Uji Terbuka (\textit{Open-Loop Bump Test}):} Pembacaan grafis Kurva Reaksi S menghasilkan waktu tunda semu $L = 0{,}299\,\text{s}$, konstanta waktu $T = 2{,}183\,\text{s}$, dan penguatan statis $K = 30{,}00\,\text{RPM/\%}$ (rekomendasi awal Z-N Tipe 1: $K_p = 0{,}292$, $K_i = 0{,}487$, $K_d = 0{,}0437$). Tanpa umpan balik, gangguan tanjakan $+10^\circ$ menyebabkan kecepatan anjlok permanen ke \texttt{991,0 RPM} (galat $-509\,\text{RPM}$).
+    \item \textbf{Penalaan Bertahap (\textit{Trial \& Error} Slide 25):} Kontroler P ($K_p = 0{,}28$) dan PD ($K_p = 0{,}28, K_d = 0{,}045$) gagal menaklukkan tanjakan $+8^\circ$ dengan galat permanen $205{,}9\,\text{RPM}$. Penambahan aksi integral pada \textbf{PID Optimal ($K_p = 0{,}20$, $K_i = 0{,}15$, $K_d = 0{,}06$)} memenuhi seluruh kriteria target: waktu naik $t_r = 1{,}22\,\text{s}$, lonjakan $M_p = 2{,}27\%$, waktu menetap $t_s = 3{,}48\,\text{s}$, penurunan maksimum di tanjakan hanya $5{,}50\%$, waktu pulih $1{,}62\,\text{s}$, dan galat tunak $e_{ss} = 0{,}0\,\text{RPM}$.
+    \item \textbf{Osilasi Kritis Empiris (Z-N Tipe 2):} Tanpa tabel Routh-Hurwitz, eksperimen langsung dari pembacaan sensor menemukan $K_u = 0{,}415$ dan $T_u = 1{,}305\,\text{s}$ (Z-N baku: $K_p = 0{,}249, K_i = 0{,}382, K_d = 0{,}0406$), yang setelah \textit{fine-tuning} menghasilkan respon halus dan nyaman.
+    \item \textbf{Profil Jalan Nyata \& \textit{Anti-Windup}:} Pada profil jalan $45\,\text{detik}$ (datar $\to$ tanjakan $+8^\circ$ $\to$ beban $+40\%$ \& gesekan $+50\%$ $\to$ turunan $-6^\circ$ $\to$ datar), mode \textit{open-loop} melayang liar antara \texttt{872--1771 RPM}, sedangkan PID Optimal tetap mengunci \texttt{1500,0 RPM}. Pada tanjakan ekstrem jenuh \texttt{100\%}, proteksi \textit{Conditional Integration Anti-Windup} menekan lonjakan pemulihan dari \texttt{2491,8 RPM} ($+66{,}1\%$) menjadi aman di \texttt{1570,3 RPM} ($+4{,}7\%$).
+\end{enumerate}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==============================================================================
+% BAB I: PENDAHULUAN
+% ==============================================================================
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}
+Kontroler \textit{Proportional--Integral--Derivative} (PID) merupakan tulang punggung sistem kendali otomatis modern yang digunakan pada lebih dari $90\%$ lingkar kendali industri, otomotif, robotika, hingga instrumentasi fisika presisi \cite{ogata2010, astrom2008}. Secara intuitif, PID berperan sebagai ``otak pengambil keputusan otomatis'' yang terus-menerus membandingkan nilai acuan yang diinginkan (\textit{Set Point}) dengan pembacaan aktual dari sensor untuk menghitung galat (\textit{error}) dan mengoreksi sinyal aktuator secara halus.
+
+Sebelumnya, sistem kendali sederhana banyak menggunakan metode saklar \textbf{ON--OFF} (seperti termostat bimetal klasik): menyalakan daya $100\%$ penuh ketika keluaran di bawah target dan mematikannya $0\%$ ketika melewati target. Pendekatan ON--OFF menimbulkan osilasi terus-menerus (\textit{limit cycle}), lonjakan berlebih (\textit{overshoot}), dan mempercepat keausan mekanis aktuator \cite{sapuan2026}. Kontroler PID mengatasi kelemahan tersebut dengan mengatur tenaga aktuator secara kontinu (misalnya $42{,}5\%$, $66{,}2\%$, atau $38{,}0\%$) sesuai kebutuhan dinamika sistem.
+
+Dalam pembelajaran analitis di kelas, perancangan PID lazimnya dimulai dari fungsi alih Laplace $G(s)$ yang telah diketahui secara eksak untuk menyusun fungsi alih lingkar tertutup $T(s) = \frac{C(s)G(s)}{1 + C(s)G(s)}$. Namun, realitas di lapangan sangat berbeda. Pada banyak aplikasi nyata---mulai dari mesin kopi \textit{espresso}, inkubator bayi, 3D \textit{printer}, \textit{drone/quadcopter}, pengendali level tangki pabrik, penstabil suhu laser dioda, hingga \textbf{\textit{Cruise Control} kendaraan bermotor}---persamaan Laplace $G(s)$ \textbf{tidak diketahui secara eksak}.
+
+Khusus pada kasus \textbf{Kecepatan Motor / \textit{Cruise Control}} dengan target putaran stabil \texttt{1500 RPM}, dinamika kendaraan melibatkan gaya hambat aerodinamika non-linear ($\propto v^2$), karakteristik torsi mesin yang tidak linier, gesekan ban/bantalan yang berubah terhadap kondisi permukaan, jumlah beban muatan yang berubah-ubah, serta sudut kemiringan tanjakan jalan $\theta(t)$ yang tidak terprediksi. Oleh sebab itu, seorang fisikawan dan insinyur kontrol wajib menguasai konsep dan langkah-langkah penggunaan serta penalaan (\textit{tuning}) kontroler PID secara empiris tanpa bergantung pada persamaan Laplace $G(s)$.
+
+\section{Rumusan Masalah}
+Berdasarkan instruksi penugasan dan latar belakang permasalahan, rumusan masalah kajian ini adalah:
+\begin{enumerate}[label=\arabic*.]
+    \item Mengapa kontroler PID tetap dapat beroperasi dan menstabilkan proses fisis meskipun persamaan Laplace Fungsi Transfer $G(s)$ dari \textit{plant} tidak diketahui?
+    \item Besaran fisis dan parameter apa saja yang wajib dipakai oleh kontroler PID \textit{model-free}, serta besaran internal \textit{plant} apa yang tidak diperlukan?
+    \item Bagaimana urutan langkah-langkah sistematis dalam menerapkan dan menala ($K_p, K_i, K_d$) kontroler PID secara empiris tanpa aljabar Laplace (metode \textit{Trial \& Error} Slide 25, \textit{Ziegler-Nichols} Tipe 1 Kurva Reaksi, dan \textit{Ziegler-Nichols} Tipe 2 Osilasi Kritis)?
+    \item Bagaimana penerapan nyata dan kinerja kontroler PID diskrit (lengkap dengan \textit{Low-Pass Filter}, \textit{Derivative-on-Measurement}, dan \textit{Anti-Windup}) pada kasus \textbf{Kecepatan Motor / \textit{Cruise Control} (\texttt{1500 RPM})} saat menghadapi gangguan tanjakan jalan, perubahan beban, dan gesekan?
+\end{enumerate}
+
+\section{Tujuan Penulisan}
+Tujuan yang hendak dicapai melalui kajian dan eksplorasi media ini meliputi:
+\begin{enumerate}[label=\arabic*.]
+    \item Menjelaskan konsep kerja PID domain waktu (\textit{model-free / black-box}) secara intuitif dan matematis tanpa menurunkan $G(s)$.
+    \item Menguraikan 4 langkah operasional lengkap penggunaan dan penalaan empiris PID di lapangan.
+    \item Mendemonstrasikan penerapannya pada kasus \textbf{Kecepatan Motor / \textit{Cruise Control} (\texttt{1500 RPM})} menggunakan simulasi \textit{hidden black-box} berbasis Python, simulator web interaktif, dan rancangan kode mikrokontroler Arduino.
+    \item Mengevaluasi kinerja kuantitatif kontroler terhadap 6 metrik \textit{Cruise Control} ($t_r, M_p, t_s, e_{ss}, \Delta\text{RPM}_{\text{drop}}, t_{\text{rec}}$) serta membuktikan pentingnya proteksi \textit{Integral Anti-Windup}.
+\end{enumerate}
+
+\section{Ruang Lingkup dan Klarifikasi Fokus Kajian}
+Untuk menjaga kejelasan metodologis, kajian ini menetapkan tiga batasan penting:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Tanpa Analisis Aljabar Laplace $G(s) \to T(s)$:} Sesuai inti penugasan, perhitungan penalaan dilakukan murni secara empiris dari pembacaan grafik respon sensor ($L, T, K, K_u, T_u$) dan komputasi diskrit domain waktu ($e[k] = r[k] - y[k]$), bukan dengan tabel Routh-Hurwitz atau pemfaktoran pole-zero.
+    \item \textbf{Pemisahan Ketat \textit{Plant} dan Kontroler:} Di dalam simulasi komputer, model fisika kendaraan tiruan hanya diletakkan di dalam modul \textit{black-box} tersembunyi untuk menggantikan alat fisik nyata. Kode algoritma PID dibuat $100\%$ terpisah dan tidak pernah mengakses parameter massa, inersia, sudut tanjakan, maupun gesekan \textit{plant}.
+    \item \textbf{Bukan Tugas \textit{Dataset} Skala Besar:} Penalaan PID empiris bekerja berbasis \textit{feedback real-time} dan uji respon singkat, sehingga tidak membutuhkan pengumpulan \textit{dataset} eksternal berukuran besar seperti pemodelan \textit{Machine Learning}.
+\end{enumerate}
+
+\newpage
+
+% ==============================================================================
+% BAB II: LANDASAN TEORI
+% ==============================================================================
+\chapter{LANDASAN TEORI KONTROL PID \textit{MODEL-FREE}}
+
+\section{Konsep Intuitif PID: ``Tiga Kacamata Waktu''}
+Kontroler PID mengolah satu sinyal masukan utama, yakni sinyal galat (\textit{error}) antara target acuan $r(t)$ dan keluaran sensor aktual $y(t)$:
+\begin{equation}
+    e(t) = r(t) - y(t)
+    \label{eq:error_def}
+\end{equation}
+Pada analogi seorang pengemudi mobil yang menjaga putaran mesin tetap di \texttt{1500 RPM} (mata membaca \textit{tachometer} = sensor; kaki kanan pada pedal gas = aktuator), otak kontroler PID menggabungkan tiga mekanisme keputusan berdasarkan tiga dimensi waktu \cite{astrom2008, sapuan2026}:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Aksi Proporsional ($P$) --- Merespons Kondisi \textit{SEKARANG}:} Semakin jauh putaran mesin berada di bawah \texttt{1500 RPM}, semakin dalam pedal gas ditekan ($u_P = K_p \, e(t)$). Namun, jika berdiri sendiri di tanjakan, P selalu menyisakan galat tunak (\textit{steady-state error}) karena apabila $e(t) = 0$, dorongan $u_P$ langsung lenyap dan kendaraan kembali melorot.
+    \item \textbf{Aksi Integral ($I$) --- Mengingat Sejarah \textit{MASA LALU}:} Menjumlahkan seluruh galat yang terakumulasi sepanjang waktu ($u_I = K_i \int_0^t e(\tau)\,d\tau$). Selama putaran masih meleset sedikit saja di bawah \texttt{1500 RPM} saat menanjak, suku integral terus bertambah hingga bukaan gas cukup besar untuk mengunci kecepatan tepat pada target ($e_{ss} = 0$).
+    \item \textbf{Aksi Derivatif ($D$) --- Memprediksi Tren \textit{MASA DEPAN}:} Mengukur laju perubahan error ($\frac{de}{dt}$). Ketika RPM meroket terlalu cepat mendekati \texttt{1500 RPM}, aksi D bertindak sebagai ``rem antisipatif'' yang mengurangi bukaan gas lebih awal agar kecepatan tidak kebablasan (\textit{overshoot}).
+\end{enumerate}
+
+\section{Formulasi Matematis Domain Waktu dan Diskrit}
+Secara kontinu di domain waktu, sinyal kendali $u(t)$ dinyatakan oleh bentuk paralel:
+\begin{equation}
+    u(t) = K_p \, e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}
+    \label{eq:pid_paralel}
+\end{equation}
+atau dalam bentuk standar (\textit{ISA / ideal form}) dengan waktu integral $T_i$ dan waktu derivatif $T_d$:
+\begin{equation}
+    u(t) = K_p \left[ e(t) + \frac{1}{T_i}\int_0^t e(\tau)\,d\tau + T_d \frac{de(t)}{dt} \right], \quad K_i = \frac{K_p}{T_i}, \quad K_d = K_p T_d
+    \label{eq:pid_ideal}
+\end{equation}
+
+Perhatikan bahwa Persamaan \eqref{eq:pid_paralel} \textbf{sama sekali tidak memuat persamaan Laplace $G(s)$ maupun parameter internal \textit{plant}}. Inilah alasan mendasar mengapa PID dapat diterapkan pada proses kotak hitam (\textit{black-box}).
+
+Pada implementasi mikrokontroler atau \textit{Electronic Control Unit} (ECU) yang bekerja pada periode cuplik tetap $T_s$ (misalnya $T_s = 0{,}02\,\text{s} = 20\,\text{ms}$), Persamaan \eqref{eq:pid_paralel} didiskretisasi menjadi \cite{sapuan2026, astrom2008}:
+\begin{align}
+    e[k] &= r[k] - y[k] \label{eq:pid_disc_e} \\
+    P[k] &= K_p \, e[k] \label{eq:pid_disc_p} \\
+    y_f[k] &= \alpha \, y[k] + (1 - \alpha)\, y_f[k-1] \label{eq:pid_disc_lpf} \\
+    D[k] &= -K_d \, \frac{y_f[k] - y_f[k-1]}{T_s} \label{eq:pid_disc_d} \\
+    I[k] &= \begin{cases}
+        I[k-1] + K_i \, e[k] \, T_s, & \text{jika aktuator tidak jenuh searah } e[k] \\
+        I[k-1], & \text{jika aktuator jenuh (\textit{Anti-Windup})}
+    \end{cases} \label{eq:pid_disc_i} \\
+    u[k] &= \mathrm{clip}\!\left(P[k] + I[k] + D[k],\; u_{\min},\; u_{\max}\right) \label{eq:pid_disc_u}
+\end{align}
+
+\begin{theoribox}[Tiga Proteksi Praktis Wajib pada Sistem Nyata]
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{\textit{Low-Pass Filter} (Persamaan \ref{eq:pid_disc_lpf}):} Sensor \textit{Rotary Encoder} menghasilkan derau kuantisasi pulsa. Tanpa tapis lolos rendah ($0 < \alpha \le 1$, misal $\alpha = 0{,}25$), diferensiasi $\Delta y / T_s$ akan menguatkan derau menjadi getaran kasar pada \textit{driver} motor.
+    \item \textbf{\textit{Derivative-on-Measurement} (Persamaan \ref{eq:pid_disc_d}):} Karena $\frac{d(r-y)}{dt} = -\frac{dy}{dt}$ untuk $r$ konstan, menghitung turunan hanya dari sensor $-K_d \dot{y}_f$ mencegah sentakan liar (\textit{derivative kick}) saat pengemudi mengubah target RPM secara mendadak.
+    \item \textbf{\textit{Conditional Integration Anti-Windup} (Persamaan \ref{eq:pid_disc_i}):} Ketika tanjakan sangat curam membuat \textit{throttle} mentok di batas $u_{\max} = 100\%$, penjumlahan integral harus dihentikan sementara agar memori $I[k]$ tidak membengkak liar (\textit{windup}) dan memicu lonjakan berbahaya begitu tanjakan usai.
+\end{enumerate}
+\end{theoribox}
+
+\section{Besaran Fisis Wajib vs Besaran Internal yang Tidak Diperlukan}
+Tabel \ref{tab:besaran_pid} merangkum perbedaan tegas antara besaran yang wajib dipakai pada antarmuka kontroler PID dan besaran fisis internal \textit{plant} yang tidak dibutuhkan dalam pendekatan tanpa fungsi transfer.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.6cm}p{4.3cm}p{2.8cm}p{4.4cm}}
+\toprule
+\textbf{Kategori} & \textbf{Besaran / Parameter} & \textbf{Satuan / Nilai} & \textbf{Peran dalam Sistem} \\
+\midrule
+\textbf{Wajib pada Antarmuka PID} & Target $r(t)$, Sensor $y(t)$, Aktuator $u(t)$, Waktu cuplik $T_s$, Batas $[u_{\min}, u_{\max}]$, PPR Encoder & \texttt{1500 RPM}, \texttt{0--100\%} (PWM \texttt{0--255}), $T_s = 0{,}02\,\text{s}$ & Masukan langsung bagi kalkulasi $e[k]$, integral, derivatif, dan \textit{clamping}. \\
+\midrule
+\textbf{Parameter \textit{Tuning} Kontroler} & $K_p$, $K_i$ (atau $T_i$), $K_d$ (atau $T_d$); serta $L, T, K$ atau $K_u, T_u$ (saat uji) & $\%/\text{RPM}$, $\% / (\text{RPM}\cdot\text{s})$, $\%\cdot\text{s}/\text{RPM}$ & Diperoleh secara empiris dari pengamatan kurva respon sensor. \\
+\midrule
+\textbf{TIDAK Diperlukan oleh PID} & Massa kendaraan $m$, inersia rotor $J$, gesekan $b$, hambatan udara $C_d$, sudut tanjakan $\theta$, $R_a, L_a, K_t$ & Tidak perlu diketahui nilainya & Ditangani secara otomatis oleh mekanisme koreksi umpan balik $e(t)$. \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Klasifikasi besaran fisis dan parameter pada kontroler PID \textit{model-free}.}
+\label{tab:besaran_pid}
+\end{table}
+
+\section{Tiga Metode Penalaan Empiris Tanpa Persamaan Laplace}
+
+\subsection{Metode 1: Penalaan Manual Terarah (\textit{Trial \& Error} --- Slide 25)}
+Mengacu pada pedoman perkuliahan Dr.\ Imam Sapuan (Slide 25) \cite{sapuan2026}, setiap kenaikan parameter memiliki efek khas terhadap respon sistem (Tabel \ref{tab:slide25}). Penalaan manual dilakukan secara bertahap: nol-kan semua konstanta $\to$ naikkan $K_p$ hingga responsif $\to$ naikkan $K_i$ untuk menghapus galat tunak $\to$ tambahkan $K_d$ secukupnya untuk meredam lonjakan.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Parameter $\uparrow$} & \textbf{\textit{Rise Time} ($t_r$)} & \textbf{\textit{Overshoot} ($M_p$)} & \textbf{\textit{Settling Time} ($t_s$)} & \textbf{\textit{S.S. Error} ($e_{ss}$)} & \textbf{Risiko Jika Berlebih} \\
+\midrule
+$K_p \uparrow$ & Menurun (cepat) & Meningkat & Perubahan kecil & Menurun (tidak nol) & Osilasi tak stabil \\
+$K_i \uparrow$ & Menurun (cepat) & Meningkat & Meningkat (lama) & \textbf{Hilang ($e_{ss} \to 0$)} & Ayunan lambat \& \textit{windup} \\
+$K_d \uparrow$ & Perubahan kecil & \textbf{Menurun (redam)} & \textbf{Menurun (cepat)} & Tidak berpengaruh & Memperkuat \textit{noise} encoder \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Pedoman pengaruh kenaikan parameter PID (Slide 25 Kuliah Dr.\ Imam Sapuan).}
+\label{tab:slide25}
+\end{table}
+
+\subsection{Metode 2: \textit{Ziegler-Nichols} Tipe 1 (\textit{Open-Loop Process Reaction Curve})}
+Jika proses stabil dan menghasilkan kurva respon berbentuk huruf \textbf{S} saat diberi masukan tangga $\Delta u$ pada mode terbuka (\textit{open-loop}), ditarik garis singgung pada titik belok tercuram kurva untuk membaca secara grafis: waktu tunda semu $L$, konstanta waktu semu $T$, dan penguatan proses $K = \Delta y / \Delta u$ \cite{ogata2010}. Nilai awal kontroler dihitung menggunakan Tabel \ref{tab:zn_rules}.
+
+\subsection{Metode 3: \textit{Ziegler-Nichols} Tipe 2 (\textit{Closed-Loop Ultimate Gain})}
+Jika uji terbuka tidak diinginkan, penalaan dilakukan langsung pada mode tertutup (\textit{closed-loop}) dengan mengatur $K_i = 0$ dan $K_d = 0$, lalu menaikkan $K_p$ bertahap pada sistem nyata hingga pembacaan \textit{tachometer} mengalami \textbf{osilasi sinusoidal stabil terus-menerus}. Nilai $K_p$ saat itu dicatat sebagai \textbf{Penguatan Kritis ($K_u$)} dan jarak waktu antar dua puncak gelombang diukur sebagai \textbf{Periode Kritis ($T_u$)} \cite{ogata2010, nise2015}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|ccc|ccc}
+\toprule
+\textbf{Tipe} & \multicolumn{3}{c|}{\textbf{Z-N Tipe 1 (Kurva Reaksi: $L, T, K$)}} & \multicolumn{3}{c}{\textbf{Z-N Tipe 2 (Osilasi Kritis: $K_u, T_u$)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Kontroler} & $K_p$ & $T_i$ & $T_d$ & $K_p$ & $T_i$ & $T_d$ \\
+\midrule
+\textbf{P}   & $T / (K L)$       & $\infty$   & $0$      & $0{,}50\,K_u$ & $\infty$      & $0$ \\
+\textbf{PI}  & $0{,}9\,T / (K L)$ & $L / 0{,}3$ & $0$     & $0{,}45\,K_u$ & $0{,}83\,T_u$ & $0$ \\
+\textbf{PID} & $1{,}2\,T / (K L)$ & $2 L$      & $0{,}5 L$ & $0{,}60\,K_u$ & $0{,}50\,T_u$ & $0{,}125\,T_u$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Rumus baku penalaan empiris \textit{Ziegler-Nichols} Tipe 1 dan Tipe 2 (Ogata \cite{ogata2010}).}
+\label{tab:zn_rules}
+\end{table}
+
+\section{Komponen Perangkat Keras Topik 3 (\textit{Cruise Control} 1500 RPM)}
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Sensor (\textit{Rotary Encoder / Tachometer}):} Menghasilkan $\Delta N$ pulsa digital selama interval $T_s$ dengan resolusi $\mathrm{PPR}$ (\textit{Pulses Per Revolution}). Kecepatan putar dihitung melalui:
+    \begin{equation}
+        \mathrm{RPM} = \frac{\Delta N}{\mathrm{PPR} \cdot T_s} \times 60
+        \label{eq:encoder_rpm}
+    \end{equation}
+    \item \textbf{Aktuator (\textit{Driver Motor PWM / Throttle Gas}):} Menerjemahkan sinyal kendali $u \in [0\%, 100\%]$ menjadi \textit{duty cycle} PWM 8-bit (\texttt{0--255}) atau sudut bukaan katup gas, yang memiliki batas saturasi fisik serta jeda respon mekanis/elektris.
+    \item \textbf{Gangguan Eksternal (\textit{Disturbance}):} Kemiringan jalan $\theta(t)$ (gaya gravitasi $m g \sin\theta$), perubahan massa muatan $m(t)$, dan variasi gesekan/hambatan aerodinamika ($\propto v^2$).
+\end{enumerate}
+
+\newpage
+
+% ==============================================================================
+% BAB III: METODOLOGI & LANGKAH OPERASIONAL
+% ==============================================================================
+\chapter{METODOLOGI DAN LANGKAH-LANGKAH PENGGUNAAN PID TANPA FUNGSI TRANSFER}
+
+\section{Arsitektur Lingkar Tertutup \textit{Black-Box Cruise Control}}
+Gambar \ref{fig:blok_blackbox} memperlihatkan struktur sistem kendali umpan balik untuk Topik 3 di mana bagian \textit{plant} motor/kendaraan diperlakukan sebagai kotak hitam yang tidak diketahui persamaan Laplace-nya.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    auto,
+    >=Stealth,
+    sum/.style={circle, draw, thick, minimum size=7mm, fill=blue!10},
+    block/.style={rectangle, draw, thick, rounded corners=3pt, align=center, minimum height=1.15cm, minimum width=2.2cm, fill=blue!5},
+    blackbox/.style={rectangle, draw=red!70!black, very thick, dashed, rounded corners=4pt, align=center, minimum height=1.35cm, minimum width=3.1cm, fill=red!5},
+    sensor/.style={rectangle, draw=secondaryblue, thick, rounded corners=3pt, align=center, minimum height=0.95cm, minimum width=3.8cm, fill=cyan!8},
+    branch/.style={circle, fill, inner sep=1.3pt}
+]
+    \node[align=center] (in) {\textbf{Target $r(t)$}\\\small \texttt{1500 RPM}};
+    \node[sum, right=1.1cm of in] (sum1) {};
+    \node[block, right=1.0cm of sum1] (pid) {\textbf{Kontroler PID}\\\small Domain Waktu\\[-1pt]\footnotesize ($K_p, K_i, K_d$ + Anti-Windup)};
+    \node[block, right=1.0cm of pid] (act) {\textbf{Aktuator}\\\small Driver Motor /\\[-1pt]\small Throttle (0--100\%)};
+    \node[sum, right=0.9cm of act] (sum2) {};
+    \node[blackbox, right=0.9cm of sum2] (plant) {\textbf{PLANT (BLACK-BOX)}\\\small Motor / Kendaraan\\[-1pt]\footnotesize $G(s) = \text{Tidak Diketahui}$};
+    \node[align=center, right=1.2cm of plant] (out) {\textbf{Keluaran $y(t)$}\\\small Kecepatan (RPM)};
+
+    \node[above=1.0cm of sum2, align=center, text=red!75!black] (dist) {\textbf{Gangguan $d(t)$}\\\footnotesize Tanjakan $\theta(t)$, Beban, Gesekan};
+
+    \draw[->, thick] (in) -- node[pos=0.82, above] {$+$} (sum1);
+    \draw[->, thick] (sum1) -- node[above] {$e(t)$} (pid);
+    \draw[->, thick] (pid) -- node[above] {$u(t)$} (act);
+    \draw[->, thick] (act) -- node[pos=0.75, above] {$+$} (sum2);
+    \draw[->, thick] (dist) -- node[pos=0.78, right] {$-$} (sum2);
+    \draw[->, thick] (sum2) -- (plant);
+    \draw[->, thick] (plant) -- (out);
+
+    \node[branch] at ($(plant.east)!0.42!(out.west)$) (fb) {};
+    \node[sensor, below=1.45cm of act] (sens) {\textbf{Sensor Umpan Balik}\\\small \textit{Rotary Encoder / Tachometer} (RPM)};
+
+    \draw[->, thick] (fb) |- (sens.east);
+    \draw[->, thick] (sens.west) -| node[pos=0.92, left] {$-$} (sum1.south);
+\end{tikzpicture}%
+}
+\caption{Diagram blok arsitektur sistem kendali PID \textit{black-box} untuk aplikasi \textit{Cruise Control} (\texttt{1500 RPM}).}
+\label{fig:blok_blackbox}
+\end{figure}
+
+\section{Empat Langkah Sistematis Penerapan PID Tanpa Persamaan Laplace}
+Alur kerja operasional untuk merancang dan menyetel PID pada sistem nyata tanpa $G(s)$ dirangkum pada Gambar \ref{fig:alur_4_langkah}.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[auto, >=Stealth]
+    \tikzstyle{stepbox} = [rectangle, draw=primaryblue, fill=boxbg, text width=13.2cm, rounded corners=4pt, minimum height=0.95cm, line width=0.9pt, align=left, inner sep=7pt];
+    \tikzstyle{arr} = [draw, -{Stealth[length=2.6mm]}, line width=1.1pt, primaryblue];
+
+    \node[stepbox] (s1) {\textbf{Langkah 1 --- Pemetaan \textit{Black-Box}:} Tetapkan \textit{Set Point} (\texttt{1500 RPM}), pasang sensor (\textit{Rotary Encoder}), kenali batas aktuator (\texttt{0--100\%} / PWM \texttt{0--255}), dan petakan sumber gangguan.};
+    \node[stepbox, below=0.55cm of s1] (s2) {\textbf{Langkah 2 --- Uji Terbuka (\textit{Open-Loop Bump Test}):} Beri \textit{throttle} konstan di kondisi aman untuk cek polaritas aksi, ukur jeda waktu $L$, konstanta waktu $T$, penguatan $K$, dan amati \textit{noise} sensor.};
+    \node[stepbox, below=0.55cm of s2] (s3) {\textbf{Langkah 3 --- Penalaan Empiris ($K_p, K_i, K_d$):} Pilih metode tanpa Laplace: (A) \textit{Trial \& Error} Slide 25 ($K_p \to K_i \to K_d$), (B) Z-N Tipe 1 dari Kurva S ($L, T, K$), atau (C) Z-N Tipe 2 dari osilasi sensor ($K_u, T_u$), lalu lakukan \textit{fine-tuning}.};
+    \node[stepbox, below=0.55cm of s3] (s4) {\textbf{Langkah 4 --- Implementasi Digital \& Uji Gangguan:} Diskretisasi ke mikrokontroler ($T_s = 20\,\text{ms}$), aktifkan tapis LPF + \textit{Anti-Windup}, lalu validasi terhadap profil tanjakan, beban berat, dan turunan jalan.};
+
+    \path[arr] (s1) -- (s2);
+    \path[arr] (s2) -- (s3);
+    \path[arr] (s3) -- (s4);
+\end{tikzpicture}%
+}
+\caption{Diagram alir empat langkah operasional penggunaan PID tanpa persamaan Laplace.}
+\label{fig:alur_4_langkah}
+\end{figure}
+
+\section{Rancangan Empat Skenario Eksperimen dan Metrik Evaluasi}
+Pengujian dilakukan menggunakan skrip simulasi Python (\texttt{kode/\allowbreak simulasi\_\allowbreak cruise\_\allowbreak control\_\allowbreak blackbox.py}) dan simulator web interaktif (\texttt{simulasi/index.html}) dengan \textit{hidden black-box plant} yang menyertakan jeda waktu mati ($0{,}20\,\text{s}$), jeda aktuator ($0{,}25\,\text{s}$), hambatan viskos, hambatan aerodinamika kuadratik ($\propto \omega^2$), gangguan sudut jalan $\theta(t)$, dan derau \textit{encoder}:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Skenario 1 (\textit{Open-Loop Bump Test}):} Masukan \textit{throttle} $0\% \to 50\%$ pada $t = 2\,\text{s}$ untuk membaca $L, T, K$ dari Kurva S, dilanjutkan tanjakan $+10^\circ$ pada $t = 14\,\text{s}$ untuk membuktikan kelemahan mode tanpa umpan balik.
+    \item \textbf{Skenario 2 (\textit{Trial \& Error} Bertahap):} Perbandingan 4 kontroler (P, PD, PI, dan PID Optimal) menuju \texttt{1500 RPM} dengan tanjakan $+8^\circ$ masuk pada $t = 12\,\text{s}$.
+    \item \textbf{Skenario 3 (Osilasi Kritis Z-N Tipe 2):} Mencari $K_u$ dan $T_u$ langsung dari osilasi sensor ($K_i = 0, K_d = 0$), menghitung Z-N baku, lalu membandingkannya dengan PID \textit{Fine-Tuned}.
+    \item \textbf{Skenario 4 (Profil Jalan Nyata 45 detik \& \textit{Anti-Windup}):} Rangkaian jalan datar ($0\text{--}10\,\text{s}$) $\to$ tanjakan $+8^\circ$ ($10\text{--}20\,\text{s}$) $\to$ beban $+40\%$ \& gesekan $+50\%$ ($20\text{--}30\,\text{s}$) $\to$ turunan $-6^\circ$ ($30\text{--}38\,\text{s}$) $\to$ datar ($38\text{--}45\,\text{s}$), ditambah sub-uji tanjakan ekstrem $+32^\circ$ (aktuator jenuh \texttt{100\%}) untuk membandingkan Tanpa vs Dengan \textit{Anti-Windup}.
+\end{enumerate}
+
+Kriteria kelulusan desain \textit{Cruise Control} ditetapkan pada 6 metrik: $t_r < 3{,}0\,\text{s}$, $M_p < 5\%$, $t_s\,(\pm 2\%) < 6{,}0\,\text{s}$, $e_{ss} < 0{,}5\%$ ($< 7{,}5\,\text{RPM}$), penurunan maksimum saat tanjakan $\Delta\text{RPM}_{\text{drop}} < 10\%$, dan waktu pemulihan gangguan $t_{\text{rec}} < 5{,}0\,\text{s}$.
+
+\newpage
+
+% ==============================================================================
+% BAB IV: HASIL EKSPERIMEN, SIMULASI, DAN PEMBAHASAN
+% ==============================================================================
+\chapter{HASIL EKSPERIMEN, SIMULASI, DAN PEMBAHASAN}
+
+\section{Skenario 1: \textit{Open-Loop Bump Test} dan Pembacaan Kurva Reaksi S}
+Pengujian terbuka dilakukan dengan memberi lonjakan \textit{throttle} $\Delta u = 50\%$ di jalan datar. Kurva respon berbentuk S yang terekam dari sensor ditampilkan pada Gambar \ref{fig:skenario1}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{grafik_01_open_loop_bump_test.png}
+\caption{Hasil Skenario 1: (a) pembacaan grafis $L, T, K$ dari Kurva Reaksi S tanpa fungsi transfer; (b) anjloknya kecepatan mode \textit{open-loop} saat masuk tanjakan $+10^\circ$.}
+\label{fig:skenario1}
+\end{figure}
+
+Dari garis singgung pada titik belok tercuram di Gambar \ref{fig:skenario1}(a), diperoleh secara murni eksperimental:
+\begin{itemize}
+    \item Waktu tunda semu: $L = 0{,}299\,\text{s}$,
+    \item Konstanta waktu semu: $T = 2{,}183\,\text{s}$,
+    \item Penguatan statis proses: $K = \dfrac{1500\,\text{RPM}}{50\%} = 30{,}00\,\text{RPM/\%}$.
+\end{itemize}
+Substitusi ke rumus \textit{Ziegler-Nichols} Tipe 1 (Tabel \ref{tab:zn_rules}) memberikan estimasi awal PID:
+\begin{align*}
+    K_p &= 1{,}2\,\frac{2{,}183}{30{,}00 \times 0{,}299} = 0{,}292, \\
+    T_i &= 2L = 0{,}598\,\text{s} \implies K_i = \frac{K_p}{T_i} = 0{,}487, \\
+    T_d &= 0{,}5L = 0{,}150\,\text{s} \implies K_d = K_p \cdot T_d = 0{,}0437.
+\end{align*}
+
+Sementara itu, Gambar \ref{fig:skenario1}(b) menegaskan keterbatasan fatal sistem lingkar terbuka: ketika tanjakan $+10^\circ$ muncul pada $t = 14\,\text{s}$ dengan \textit{throttle} tetap di $50\%$, kecepatan anjlok permanen dari \texttt{1500 RPM} menjadi \texttt{991,0 RPM} (galat $-509\,\text{RPM}$ atau $-33{,}9\%$). Tanpa umpan balik sensor, aktuator sama sekali tidak menyadari beban tanjakan.
+
+\section{Skenario 2: Progresi Penalaan Bertahap (P $\to$ PD $\to$ PI $\to$ PID)}
+Mengikuti alur \textit{Trial \& Error} Slide 25, empat konfigurasi kontroler diuji pada target \texttt{1500 RPM} dengan tanjakan $+8^\circ$ mulai $t = 12\,\text{s}$ (Gambar \ref{fig:skenario2} dan Tabel \ref{tab:hasil_skenario2}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{grafik_02_perbandingan_p_pd_pi_pid.png}
+\caption{Hasil Skenario 2: (a) perbandingan respon RPM untuk P, PD, PI, dan PID Optimal; (b) profil bukaan \textit{throttle}/PWM aktuator.}
+\label{fig:skenario2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Konfigurasi Kontroler} & $\mathbf{t_r}$ (s) & $\mathbf{M_p}$ (\%) & $\mathbf{t_s}$ (s) & \textbf{Drop Tanjakan} & $\mathbf{t_{\text{rec}}}$ (s) & $\mathbf{e_{ss,\text{tanjakan}}}$ \\
+\midrule
+Kontroler P ($K_p=0{,}28$) & $0{,}96$ & $2{,}88\%$ & Tidak tercapai & $17{,}10\%$ & Tidak pulih & $205{,}9\,\text{RPM}$ \\
+Kontroler PD ($K_p=0{,}28, K_d=0{,}045$) & $1{,}00$ & $0{,}00\%$ & Tidak tercapai & $15{,}98\%$ & Tidak pulih & $205{,}9\,\text{RPM}$ \\
+Kontroler PI ($K_p=0{,}14, K_i=0{,}24$) & $0{,}98$ & $6{,}92\%$ & $5{,}56$ & $7{,}77\%$ & $3{,}20$ & $0{,}2\,\text{RPM}$ \\
+\textbf{PID Optimal ($K_p=0{,}20, K_i=0{,}15, K_d=0{,}06$)} & $\mathbf{1{,}22}$ & $\mathbf{2{,}27\%}$ & $\mathbf{3{,}48}$ & $\mathbf{5{,}50\%}$ & $\mathbf{1{,}62}$ & $\mathbf{0{,}0\,\text{RPM}}$ \\
+\midrule
+\textit{Target Kriteria Spesifikasi} & $< 3{,}00$ & $< 5{,}00\%$ & $< 6{,}00$ & $< 10{,}00\%$ & $< 5{,}00$ & $< 7{,}5\,\text{RPM}$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Evaluasi kuantitatif 6 metrik performa pada Skenario 2 (target \texttt{1500 RPM}, tanjakan $+8^\circ$).}
+\label{tab:hasil_skenario2}
+\end{table}
+
+\textbf{Pembahasan Fisis:}
+\begin{itemize}
+    \item \textbf{Kegagalan P dan PD di Tanjakan:} Meski PD berhasil menghilangkan lonjakan awal ($M_p = 0{,}00\%$), baik P maupun PD tertahan permanen di sekitar \texttt{1294 RPM} ($e_{ss} = 205{,}9\,\text{RPM}$) saat menanjak karena keduanya membutuhkan sisa error positif agar bukaan \textit{throttle} dapat bertahan di atas $57\%$.
+    \item \textbf{Peran Kunci Integral pada PI:} Suku $K_i$ menaikkan \textit{throttle} hingga $66{,}5\%$ secara otomatis sehingga galat tunak lenyap ($e_{ss} \approx 0\,\text{RPM}$), namun masih menimbulkan \textit{overshoot} $6{,}92\%$ (melampaui batas nyaman $5\%$) dan waktu pulih $3{,}20\,\text{s}$.
+    \item \textbf{Keunggulan PID Optimal:} Memadukan $K_p = 0{,}20$, $K_i = 0{,}15$, dan $K_d = 0{,}06$ menghasilkan respons terbaik yang memenuhi seluruh 6 kriteria spesifikasi: lonjakan turun drastis ke $2{,}27\%$, waktu menetap $3{,}48\,\text{s}$, penurunan maksimum saat masuk tanjakan hanya $5{,}50\%$, dan kembali tepat ke \texttt{1500,0 RPM} dalam $1{,}62\,\text{s}$.
+\end{itemize}
+
+\section{Skenario 3: Eksperimen Osilasi Kritis \textit{Ziegler-Nichols} Tipe 2}
+Pada Skenario 3, $K_i$ dan $K_d$ dimatikan, lalu $K_p$ dinaikkan perlahan sambil mengamati grafik \textit{tachometer} hingga tercapai osilasi sinusoidal beramplitudo konstan (Gambar \ref{fig:skenario3}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{grafik_03_ziegler_nichols_osilasi_ku.png}
+\caption{Hasil Skenario 3: (a) pengukuran eksperimental $K_u = 0{,}415$ dan $T_u = 1{,}305\,\text{s}$ langsung dari sensor tanpa Routh-Hurwitz; (b) komparasi Z-N baku terhadap PID \textit{Fine-Tuned}.}
+\label{fig:skenario3}
+\end{figure}
+
+Dari puncak-puncak gelombang Gambar \ref{fig:skenario3}(a), terbaca $K_u = 0{,}415$ dan $T_u = 1{,}305\,\text{s}$, yang menghasilkan parameter Z-N Tipe 2 baku: $K_p = 0{,}249$, $K_i = 0{,}382$, dan $K_d = 0{,}0406$. Gambar \ref{fig:skenario3}(b) menunjukkan pelajaran penting di lapangan:
+\begin{itemize}
+    \item Formula Z-N baku tanpa proteksi \textit{anti-windup} menghasilkan lonjakan awal yang terlampau agresif ($> 50\%$, menyentuh \texttt{2289 RPM}), tidak nyaman bagi penumpang kendaraan.
+    \item Penambahan \textit{anti-windup} dan \textit{fine-tuning} ke $K_p = 0{,}20, K_i = 0{,}15, K_d = 0{,}06$ mempertahankan respon cepat sambil meredam lonjakan hingga $2{,}27\%$.
+\end{itemize}
+
+\section{Skenario 4: Profil Jalan Nyata (45 Detik) dan Proteksi \textit{Anti-Windup}}
+Gambar \ref{fig:skenario4} menampilkan ketangguhan kontroler PID Optimal terhadap serangkaian gangguan majemuk serta bukti fisis pentingnya \textit{Integral Anti-Windup}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{grafik_04_uji_gangguan_dan_antiwindup.png}
+\caption{Hasil Skenario 4: (a) respon RPM di profil jalan nyata $0\text{--}45\,\text{s}$; (b) dinamika \textit{throttle} dan kenaikan otomatis suku integral $I(t)$; (c) perbandingan Tanpa vs Dengan \textit{Anti-Windup} saat tanjakan ekstrem jenuh $100\%$.}
+\label{fig:skenario4}
+\end{figure}
+
+\begin{importantbox}[Temuan Kritis dari Skenario 4]
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Kontras Tajam Terhadap \textit{Open-Loop}:} Sepanjang profil jalan $0\text{--}45\,\text{s}$, mode \textit{open-loop} melayang tidak terkendali antara \texttt{872 RPM} (saat beban $+40\%$ \& gesekan $+50\%$) hingga \texttt{1771 RPM} (saat turunan $-6^\circ$). Sebaliknya, PID \textit{model-free} terus mengoreksi \textit{throttle} (Gambar \ref{fig:skenario4}b) dari $50\% \to 66{,}5\%$ (tanjakan) $\to 81{,}7\%$ (beban+gesekan) $\to 38{,}0\%$ (turunan) sehingga putaran tetap stabil tepat di \texttt{1500,0 RPM}.
+    \item \textbf{Dampak Fatal Tanpa \textit{Anti-Windup}:} Pada Gambar \ref{fig:skenario4}(c), tanjakan ekstrem $+32^\circ$ selama $8\text{--}16\,\text{s}$ membuat \textit{throttle} mentok pada batas fisik $100\%$ sementara RPM turun ke \texttt{883 RPM}. Tanpa \textit{anti-windup}, akumulasi integral membengkak liar sehingga begitu jalan kembali datar pada $t = 16\,\text{s}$, motor melesat berbahaya ke \textbf{\texttt{2491,8 RPM} ($+66{,}1\%$ \textit{overshoot})}! Dengan \textit{Conditional Integration Anti-Windup}, pemulihan berlangsung aman dan mulus dengan puncak hanya \textbf{\texttt{1570,3 RPM} ($+4{,}7\%$)}.
+\end{enumerate}
+\end{importantbox}
+
+\section{Verifikasi Otomatis dan Media Eksplorasi Interaktif}
+Seluruh validasi numerik di atas dilengkapi dua perangkat lunak pendukung pada ruang kerja proyek:
+\begin{itemize}
+    \item \textbf{Unit Test Otomatis (\texttt{kode/test\_simulation.py}):} Sebanyak \textbf{5 dari 5 pengujian otomatis lulus (\texttt{OK})}, memverifikasi kegagalan \textit{open-loop} di tanjakan, sisa error kontroler P, keterpenuhan seluruh 6 kriteria PID optimal, reduksi lonjakan oleh \textit{anti-windup}, serta kepatuhan batas saturasi aktuator $[0\%, 100\%]$.
+    \item \textbf{Simulator Web Interaktif (\texttt{simulasi/index.html}):} Aplikasi berbasis browser (\textit{100\% offline-ready}) yang menyajikan animasi kendaraan pada jalan miring dinamis, takometer analog/digital, *slider* penalaan empiris $K_p, K_i, K_d$, 5 preset skenario uji, tombol gangguan mendadak, serta grafik \textit{real-time} untuk demonstrasi langsung saat presentasi.
+\end{itemize}
+
+\newpage
+
+% ==============================================================================
+% BAB V: KESIMPULAN DAN SARAN
+% ==============================================================================
+\chapter{KESIMPULAN DAN SARAN}
+
+\section{Kesimpulan}
+Berdasarkan kajian konseptual, perancangan langkah operasional, simulasi \textit{black-box} Python, dan pengembangan simulator web interaktif untuk Topik 3 (\textbf{Kecepatan Motor / \textit{Cruise Control} \texttt{1500 RPM}}), disimpulkan bahwa:
+\begin{enumerate}[label=\arabic*.]
+    \item Kontroler PID tidak memerlukan persamaan Laplace Fungsi Transfer $G(s)$ untuk beroperasi, karena bekerja murni di domain waktu menggunakan galat seketika $e(t) = r(t) - y(t)$, waktu cuplik $T_s$, dan batas aktuator $[u_{\min}, u_{\max}]$, tanpa perlu mengetahui massa, inersia, gesekan, maupun sudut tanjakan internal \textit{plant}.
+    \item Penerapan PID pada proses \textit{black-box} ditempuh melalui \textbf{4 langkah sistematis}: (1) pemetaan variabel \textit{black-box} (target, sensor, aktuator, gangguan), (2) uji respon terbuka (\textit{open-loop bump test}), (3) penalaan empiris ($K_p, K_i, K_d$) menggunakan \textit{Trial \& Error} terarah Slide 25, \textit{Ziegler-Nichols} Tipe 1 ($L, T, K$), atau \textit{Ziegler-Nichols} Tipe 2 ($K_u, T_u$), serta (4) diskretisasi digital dengan tapis LPF, \textit{derivative-on-measurement}, dan \textit{anti-windup}.
+    \item Pada studi kasus \textit{Cruise Control} (\texttt{1500 RPM}), pembacaan empiris menghasilkan $L = 0{,}299\,\text{s}$, $T = 2{,}183\,\text{s}$, $K = 30{,}00\,\text{RPM/\%}$ (Z-N Tipe 1) serta $K_u = 0{,}415$, $T_u = 1{,}305\,\text{s}$ (Z-N Tipe 2). Setelah \textit{fine-tuning}, parameter \textbf{$K_p = 0{,}20$, $K_i = 0{,}15$, dan $K_d = 0{,}06$} memenuhi seluruh 6 kriteria target ($t_r = 1{,}22\,\text{s}$, $M_p = 2{,}27\%$, $t_s = 3{,}48\,\text{s}$, drop tanjakan $5{,}50\%$, pulih dalam $1{,}62\,\text{s}$, dan $e_{ss} = 0{,}0\,\text{RPM}$).
+    \item Suku integral $I(t)$ terbukti menjadi kunci mutlak untuk mengeliminasi galat permanen saat menanjak dan perubahan beban, sementara proteksi \textit{Anti-Windup} krusial untuk mencegah lonjakan berbahaya ($+66{,}1\% \to +4{,}7\%$) saat aktuator mengalami kejenuhan di tanjakan ekstrem.
+\end{enumerate}
+
+\section{Saran}
+Untuk pengembangan lanjutan ke perangkat keras fisik (prototipe motor DC + Arduino + \textit{Rotary Encoder}), disarankan menambahkan kalibrasi \textit{dead-zone} tegangan mula motor, mekanisme \textit{gain scheduling} (penyesuaian otomatis konstanta PID pada rentang kecepatan rendah vs tinggi), serta fitur pengereman regeneratif pada turunan panjang yang sangat curam.
+
+\newpage
+
+% ==============================================================================
+% DAFTAR PUSTAKA
+% ==============================================================================
+\renewcommand{\bibname}{DAFTAR PUSTAKA}
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+
+\bibitem{ogata2010}
+Katsuhiko Ogata, \textit{Modern Control Engineering}, 5th ed.\ Boston: Prentice Hall / Pearson, 2010.
+
+\bibitem{nise2015}
+Norman S.\ Nise, \textit{Control Systems Engineering}, 7th ed.\ Hoboken, NJ: John Wiley \& Sons, Inc., 2015.
+
+\bibitem{astrom2008}
+Karl J.\ {\AA}str{\"o}m and Richard M.\ Murray, \textit{Feedback Systems: An Introduction for Scientists and Engineers}. Princeton, NJ: Princeton University Press, 2008.
+
+\bibitem{sapuan2026}
+Imam Sapuan, \textit{Materi Kuliah PID Controller (FIE 308 Sistem Pengaturan I)}, Program Studi S1 Fisika, Fakultas Sains dan Teknologi, Universitas Airlangga, Surabaya, 2026.
+
+\end{thebibliography}
+
+\newpage
+
+% ==============================================================================
+% LAMPIRAN: KODE MIKROKONTROLER ARDUINO
+% ==============================================================================
+\appendix
+\chapter{IMPLEMENTASI KODE MIKROKONTROLER ARDUINO (C++)}
+
+Cuplikan inti berikut diambil dari berkas \texttt{kode/pid\_cruise\_control\_arduino.ino} yang mengimplementasikan kontroler PID tanpa fungsi transfer pada mikrokontroler nyata dengan sensor \textit{Rotary Encoder} dan aktuator \textit{Driver Motor PWM}.
+
+\begin{lstlisting}[language=C++, caption={Algoritma PID diskrit \textit{model-free} dengan LPF, \textit{derivative-on-measurement}, dan \textit{Anti-Windup}.}]
+const float ENCODER_PPR = 200.0;   // Resolusi Rotary Encoder
+const float TS_SEC      = 0.02;    // Periode cuplik Ts = 20 ms (50 Hz)
+float setpoint_rpm = 1500.0;
+float Kp = 0.20, Ki = 0.15, Kd = 0.06; // Hasil penalaan empiris tanpa G(s)
+
+void loop() {
+  if (millis() - last_time_ms >= 20) {
+    last_time_ms = millis();
+
+    // 1. Baca pulsa encoder dan konversi ke RPM aktual
+    noInterrupts(); long delta_N = pulse_count; pulse_count = 0; interrupts();
+    float current_rpm = ((float)delta_N / (ENCODER_PPR * TS_SEC)) * 60.0;
+
+    // 2. Hitung error & komponen Proporsional (Kondisi Sekarang)
+    float error  = setpoint_rpm - current_rpm;
+    float p_term = Kp * error;
+
+    // 3. Komponen Derivatif (Low-Pass Filter + Derivative-on-Measurement)
+    float prev_f = rpm_filtered;
+    rpm_filtered = (0.25 * current_rpm) + (0.75 * prev_f);
+    float d_term = -Kd * (rpm_filtered - prev_f) / TS_SEC;
+
+    // 4. Komponen Integral + Proteksi Conditional Integration Anti-Windup
+    float cand_i = integral_term + (Ki * error * TS_SEC);
+    float u_raw  = p_term + cand_i + d_term;
+    if (!((u_raw > 100.0 && error > 0.0) || (u_raw < 0.0 && error < 0.0))) {
+      integral_term = cand_i;
+    }
+
+    // 5. Clamping [0%, 100%] dan kirim PWM 8-bit (0-255) ke Driver Motor
+    float throttle_pct = constrain(p_term + integral_term + d_term, 0.0, 100.0);
+    analogWrite(PIN_MOTOR_PWM, (int)round((throttle_pct / 100.0) * 255.0));
+  }
+}
+\end{lstlisting}
+
+\end{document}

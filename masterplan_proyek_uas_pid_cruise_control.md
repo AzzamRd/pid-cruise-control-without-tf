@@ -121,11 +121,10 @@ gantt
   2. **Simulator Web Interaktif (`simulasi/`):**
      * [index.html](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/index.html), [style.css](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/style.css), [app.js](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/app.js), & [run_simulasi.sh](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/run_simulasi.sh) — Animasi kendaraan di jalan miring dinamis, takometer analog/digital, grafik ganda *real-time* (RPM + Throttle & Integral), preset 5 mode uji, tombol gangguan + profil otomatis 45 detik, dan tab panduan presentasi (100% *offline-ready*).
 
-#### Fase 3: Penyusunan Deck Presentasi & Dokumentasi *(Kamis, 3 Desember 2026)*
-* **Aktivitas:**
-  1. Merangkai slide presentasi ringkas (target **12–14 slide** agar efisien untuk ~15–20 menit).
-  2. Memasukkan diagram blok *black-box*, tabel langkah tuning, grafik hasil Python, cuplikan kode mikrokontroler (`Anti-Windup`), dan penanda kapan beralih ke **Demo Simulator Web**.
-* **Output:** File presentasi `.pptx` / `.pdf` dan ringkasan naskah di `laporan/`.
+#### Fase 3: Penyusunan Laporan & Deck Presentasi *(Sedang Berjalan — Laporan Selesai, Tinggal Slide Presentasi)*
+* **Aktivitas & Status:**
+  1. **Laporan Lengkap (`laporan/` — Selesai):** [laporan_uas_pid_cruise_control.tex](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/laporan/laporan_uas_pid_cruise_control.tex) & [laporan_uas_pid_cruise_control.pdf](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/laporan/laporan_uas_pid_cruise_control.pdf) — Naskah standar akademik UNAIR (5 Bab + Lampiran kode Arduino + 2 diagram TikZ + 4 grafik 300 DPI).
+  2. **Slide Presentasi (`presentasi/` — Berikutnya):** Merangkai slide presentasi ringkas (12 slide untuk 7 pembicara) dengan diagram blok *black-box*, 4 grafik Python, cuplikan kode mikrokontroler, dan penanda demo simulator web.
 
 #### Fase 4: Gladi Resik, Persiapan Q&A, & Presentasi *(Jumat – Minggu, 4–6 Desember 2026)*
 * **Aktivitas:**
