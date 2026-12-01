@@ -11,16 +11,30 @@
 
 Proyek ini bertujuan menjawab secara tuntas tantangan utama tugas UAS: **bagaimana merancang, menala (*tuning*), dan mengimplementasikan kontroler PID pada sistem fisik nyata (*black-box*) yang tidak diketahui persamaan Laplace Fungsi Transfer $G(s)$-nya**, dengan studi kasus **Kecepatan Motor / *Cruise Control* (`1500 RPM`)**.
 
-### Posisi Kajian Terhadap Materi Kuliah
+### Posisi Kajian Terhadap Materi Kuliah & Klarifikasi Ruang Lingkup
 * **Di Kuliah Sebelumnya (Dr. Imam Sapuan):** Fungsi alih $G(s)$ diketahui $\to$ disusun $T(s)$ tertutup $\to$ disimulasikan di *Okawa Denshi* $\to$ ditala menggunakan tabel pedoman Slide 25.
 * **Pada Proyek UAS Ini (Realita Lapangan):** Fungsi alih $G(s)$ **tidak diketahui** karena beban kendaraan berubah, kemiringan jalan berubah-ubah, gesekan tidak tetap, dan sistem bersifat non-linear. Oleh karena itu, penalaan $K_p, K_i, K_d$ dilakukan secara **eksperimental berbasis respon sensor langsung (*Rotary Encoder / Tachometer*) dan sinyal aktuator (*Driver Motor / Throttle Gas*)**.
+* **Klarifikasi Penting Tim (Anti-Salah Fokus):**
+  1. **Bukan *Full* Perhitungan Aljabar Laplace:** Karena $G(s)$ tidak diketahui, tim **tidak** melakukan penurunan $T(s) = \frac{C(s)G(s)}{1+C(s)G(s)}$ atau tabel Routh-Hurwitz. Perhitungan yang ditampilkan adalah **perhitungan empiris dari grafik respon** (membaca $L, T$ atau $K_u, T_u$ untuk menghitung $K_p, K_i, K_d$) serta **hitungan diskrit error** ($e[k] = 1500 - \text{RPM}[k]$).
+  2. **Tidak Wajib Mencari Dataset Eksternal:** Tugas ini bukan *Machine Learning*, sehingga tidak butuh dataset besar dari luar. Data kurva respon uji coba dihasilkan langsung oleh skrip simulasi Python kelompok sendiri (disimpan ringkas ke `dataset/` sebagai bukti empiris untuk grafik & tabel).
+  3. **Komunikasi Konsep yang Mudah Dipahami:** Seluruh anggota menyepakati narasi intuitif **"PID = Otak Pengemudi Otomatis dengan 3 Kacamata Waktu"** ($P$ = kondisi *sekarang*, $I$ = ingatan *masa lalu* agar tahan tanjakan, $D$ = rem prediksi *masa depan* agar tidak *overshoot*).
+
+### Peta Aplikasi Nyata PID & Posisi Topik Kelompok
+Sebagai konteks pembuka presentasi bahwa >90% sistem kendali industri memakai PID tanpa menurunkan persamaan Laplace:
+* **Otomotif & Transportasi *(Fokus Kelompok Ini — Topik #3)*:** *Cruise Control* mobil / pengatur kecepatan motor (`1500 RPM`), sistem traksi/EV.
+* **Termal / Suhu:** 3D Printer (*hotend/bed*), inkubator bayi ($37^\circ\text{C}$ tanpa *overshoot*), mesin kopi *espresso*, AC *inverter*.
+* **Robotika & Dirgantara:** Drone/*quadcopter* penstabil sudut, gimbal kamera, robot *line follower*, *self-balancing robot*, lengan servo CNC.
+* **Industri Proses & Laboratorium Fisika:** Kontrol level air tangki & tekanan *boiler* PLTU, kontrol pH reaktor, penstabil suhu dioda laser (TEC), hingga kontrol posisi skala nanometer pada AFM/STM.
 
 ### Target Kualitas Keluaran (*Deliverables*)
-Karena instruksi membebaskan eksplorasi **dengan media apa saja**, kelompok akan menggabungkan 4 media yang saling terintegrasi agar presentasi unggul secara konseptual maupun visual:
-1. **Simulator Web Interaktif (`simulasi/`):** Demo *live* pengendalian motor / mobil *Cruise Control* (`1500 RPM`) tanpa menampilkan model Laplace (*Black-Box Mode*), lengkap dengan tombol gangguan tanjakan, beban berat, dan gesekan.
-2. **Skrip & Grafik Komputasi Python (`kode/`):** Simulasi skenario uji *Open-Loop Bump Test*, penalaan empiris (*Trial & Error* & Ziegler-Nichols eksperimental), perbandingan P vs PD vs PI vs PID, serta demonstrasi *Anti-Windup*.
-3. **Deck Slide Presentasi Visual (`presentasi/`):** Slide terstruktur untuk 7 pembicara dengan diagram alur *black-box*, tabel langkah, potongan kode mikrokontroler, dan grafik hasil.
-4. **Naskah Ringkas & Dokumentasi (`laporan/`):** Dokumen pendamping berisi konsep lengkap, analisis skenario gangguan, dan panduan Q&A untuk arsip serta pengumpulan ke dosen.
+Karena instruksi membebaskan eksplorasi **dengan media apa saja**, luaran proyek dibagi menjadi **Output Wajib** dan **Output Nilai Tambah**:
+* **Output Wajib (Diminta Langsung oleh Instruksi Tugas):**
+  1. **Sesi Presentasi Kelompok Minggu Ini (`presentasi/`):** Menjelaskan hakikat PID & perbedaannya dengan kontrol ON-OFF, 4 langkah operasional *model-free PID*, penalaan empiris (*Trial & Error* & *Ziegler-Nichols*), serta aplikasi **Topik 3 (*Cruise Control* `1500 RPM`)** untuk 7 pembicara.
+  2. **Slide Presentasi Visual (`.pptx` / `.pdf`):** Berisi diagram blok *black-box*, alur langkah, grafik respon, dan cuplikan kode implementasi.
+* **Output Nilai Tambah (Memperkuat Nilai Eksplorasi & Demo Dosen):**
+  3. **Simulator Web Interaktif (`simulasi/`):** Demo *live* pengendalian motor / mobil *Cruise Control* (`1500 RPM`) tanpa menampilkan model Laplace (*Black-Box Mode*), lengkap dengan *slider* $K_p, K_i, K_d$ dan tombol gangguan tanjakan, beban berat, serta gesekan.
+  4. **Skrip, Dataset Log, & Grafik Komputasi Python (`kode/` & `dataset/`):** Simulasi skenario uji *Open-Loop Bump Test*, penalaan empiris (*Trial & Error* & Z-N), perbandingan P vs PD vs PI vs PID, demonstrasi *Anti-Windup*, serta log CSV pendukung.
+  5. **Naskah Laporan Ringkas (`laporan/`):** Dokumen pendamping (LaTeX/PDF atau Markdown) berisi konsep lengkap, analisis skenario gangguan, dan panduan Q&A jika dosen meminta unggahan berkas arsip.
 
 ---
 
@@ -104,8 +118,9 @@ gantt
 
 #### Fase 2: Pembangunan Simulator & Grafik Eksperimental *(Rabu – Kamis, 2–3 Desember 2026)*
 * **Aktivitas:**
-  1. **Skrip Python (`kode/`):**
+  1. **Skrip Python (`kode/` & `dataset/`):**
      * Membuat model *plant* kendaraan/motor nyata yang **disembunyikan** dari algoritma kontroler (*black-box* dengan non-linearitas hambatan udara + torsi + perubahan kemiringan jalan $\theta(t)$).
+     * Mengekspor ringkasan data respon uji coba ke folder `dataset/` (CSV opsional sebagai bukti empiris untuk konsistensi tabel hitungan di laporan & slide).
      * Menghasilkan 4 grafik kunci beresolusi tinggi:
        - **Grafik 1:** *Open-Loop Bump Test* (menunjukkan perubahan kecepatan terhadap throttle tetap serta pengaruh kemiringan jalan tanpa kendali).
        - **Grafik 2:** Proses *Tuning* Empiris ($K_p$ saja $\to$ *steady-state error* saat menanjak; $K_p + K_i$ $\to$ error hilang di `1500 RPM`; PID penuh $\to$ respon cepat dan minim lonjakan).
@@ -135,8 +150,8 @@ gantt
 | Slide | Judul Slide | Pembicara | Poin Penyampaian Kunci |
 | :---: | :--- | :--- | :--- |
 | **1** | Judul & Profil Kelompok | Sesi 1 (Fahrunnisak) | Salam, identitas 7 anggota, judul tugas & topik No. 3 (*Cruise Control*). |
-| **2** | Masalah Nyata: Mengapa Tidak Ada Fungsi Transfer? | Sesi 1 (Fahrunnisak) | Perbedaan ideal di kelas ($G(s)$ diketahui) vs realita lapangan (non-linear, gesekan & beban berubah-ubah). |
-| **3** | Prinsip *Model-Free PID* (Domain Waktu) | Sesi 1 (Fahrunnisak) | Rumus PID bekerja langsung dari $e(t) = r(t) - y(t)$ secara *real-time* tanpa perlu persamaan Laplace plant. |
+| **2** | Apa Itu PID, Kelemahan ON-OFF, & Aplikasi Nyata | Sesi 1 (Fahrunnisak) | Analogi supir mobil ("3 Kacamata Waktu" P-I-D), mengapa kontrol ON-OFF tersentak, & contoh aplikasi nyata (Otomotif, Suhu, Drone, Industri, Alat Lab). |
+| **3** | Masalah Nyata: Mengapa Tanpa Fungsi Transfer & Prinsip *Model-Free PID* | Sesi 1 (Fahrunnisak) | Perbedaan ideal ($G(s)$ diketahui) vs lapangan (non-linear & berubah); PID cukup bekerja dari $e(t) = r(t) - y(t)$ di domain waktu. |
 | **4** | Studi Kasus: *Cruise Control* (`1500 RPM`) | Sesi 2 (Caroline) | Diagram blok sistem: Target `1500 RPM`, Sensor *Rotary Encoder*, Aktuator *Driver/Throttle*, Gangguan jalan. |
 | **5** | Langkah 1 & 2: Pemetaan & *Open-Loop Bump Test* | Sesi 3 (Naufal) | Cek polaritas aksi, ukur waktu tunda (*delay*), dan amati penurunan RPM drastis saat menanjak tanpa kontroler. |
 | **6** | Langkah 3A: Penalaan Manual (*Trial & Error*) | Sesi 4 (Dina) | Alur $K_p \to K_i \to K_d$ berpedoman tabel pengaruh parameter; mengapa P saja selalu gagal menaklukkan tanjakan. |
@@ -167,6 +182,12 @@ Setiap anggota wajib memahami jawaban inti atas pertanyaan-pertanyaan kritis ber
 
 5. **Q:** *Bagaimana cara melakukan Ziegler-Nichols Tipe 2 jika persamaan karakteristik Routh-Hurwitz tidak diketahui?*  
    **A:** Dilakukan secara **eksperimental langsung pada sistem nyata**: matikan $I$ dan $D$, lalu naikkan $K_p$ sedikit demi sedikit sambil mengamati grafik tachometer hingga sistem berosilasi sinusoidal stabil. Nilai $K_p$ saat itu dicatat sebagai $K_u$, dan periode gelombang antar puncak diukur dengan stopwatch/grafik sebagai $T_u$.
+
+6. **Q:** *Mengapa tidak pakai kontrol saklar ON-OFF saja untuk mengatur putaran `1500 RPM`?*  
+   **A:** Kontrol ON-OFF hanya mengenal gas penuh ($100\%$) atau lepas gas total ($0\%$). Akibatnya putaran akan terus melonjak melewati target lalu anjlok drastis berulang-ulang (*limit cycle oscillation*) dan cepat merusak komponen mekanis/driver. PID mengatur bukaan gas secara **kontinu dan halus**.
+
+7. **Q:** *Apakah penerapan PID tanpa fungsi transfer membutuhkan pengumpulan dataset besar terlebih dahulu?*  
+   **A:** **Tidak.** PID bekerja langsung berbasis *feedback real-time* dan tidak melatih model *machine learning*. "Data" yang diperlukan hanyalah kurva respon uji coba singkat (misalnya grafik *open-loop bump test* atau grafik osilasi $K_u, T_u$) untuk menghitung atau menyetel nilai awal $K_p, K_i, K_d$.
 
 ---
 
