@@ -1,6 +1,6 @@
 # Spesifikasi Skenario Uji & Eksperimen *Cruise Control* (`1500 RPM`)
 
-**Dokumen Fase 1 — Acuan Tunggal untuk Fase 2 (`kode/`, `dataset/`, `simulasi/`) & Fase 3 (`presentasi/`, `laporan/`)**  
+**Dokumen Fase 1 — Acuan Tunggal untuk Fase 2 (`kode/`, `simulasi/`) & Fase 3 (`presentasi/`, `laporan/`)**  
 **Topik Kelompok (No. 3):** Kecepatan Motor / *Cruise Control* (`1500 RPM`)
 
 ---
@@ -25,7 +25,7 @@ Untuk membuktikan konsep tugas — yakni **penerapan PID tanpa mengetahui persam
 
 ## 2. Daftar 4 Skenario Uji Standar
 
-Seluruh grafik di `kode/`, log CSV di `dataset/`, dan preset di `simulasi/` mengacu pada 4 skenario berikut:
+Seluruh grafik di `kode/` dan preset di `simulasi/` mengacu pada 4 skenario berikut:
 
 ### Skenario 1: Uji Terbuka (*Open-Loop Bump Test* — Kurva Reaksi S)
 * **Tujuan:** Mempraktikkan **Langkah 2** (*Open-Loop Check*) untuk memeriksa polaritas, membaca waktu tunda semu ($L$), konstanta waktu ($T$), dan penguatan statis ($K$) secara grafis tanpa persamaan Laplace — sekaligus membuktikan bahwa mode *open-loop* gagal total menghadapi tanjakan.
@@ -34,7 +34,7 @@ Seluruh grafik di `kode/`, log CSV di `dataset/`, dan preset di `simulasi/` meng
   * Pada $t = 2\,\text{s}$, *throttle* dinaikkan mendadak dari $0\%$ ke $50\%$ ($\Delta u = 50\%$) di jalan datar hingga mencapai keadaan tunak.
   * Dari kurva respon RPM terhadap waktu, tarik garis singgung pada titik belok tercuram $\to$ ukur $L$, $T$, dan $K = \Delta \text{RPM} / \Delta u$ $\to$ hitung rekomendasi awal $K_p, K_i, K_d$ dengan rumus **Ziegler-Nichols Tipe 1**.
   * Uji tambahan: saat RPM sudah stabil di $50\%$ *throttle*, berikan gangguan tanjakan $10^\circ$ dan amati anjloknya kecepatan secara permanen karena tidak ada umpan balik.
-* **Output Target:** `dataset/01_open_loop_bump_test.csv` dan `Grafik 1` (Kurva Reaksi S + garis singgung $L, T$).
+* **Output Target:** `kode/grafik_01_open_loop_bump_test.png` (Kurva Reaksi S + garis singgung $L, T$ & ringkasan angka di terminal).
 
 ---
 
@@ -44,7 +44,7 @@ Seluruh grafik di `kode/`, log CSV di `dataset/`, dan preset di `simulasi/` meng
   2. **Kontroler PD ($K_p, K_d$ aktif, $K_i = 0$):** Lonjakan (*overshoot*) lebih teredam dibanding P murni, namun tetap menyisakan *steady-state error* di tanjakan.
   3. **Kontroler PI ($K_p, K_i$ aktif, $K_d = 0$):** Berhasil mengeliminasi *steady-state error* hingga tepat **`1500 RPM`** baik di jalan datar maupun tanjakan, tetapi masih menyisakan sedikit *overshoot* saat start/transisi.
   4. **Kontroler PID Optimal ($K_p, K_i, K_d$ tertala):** Waktu naik cepat, *overshoot* sangat rendah/nol, dan tetap mengunci tepat **`1500 RPM`** saat menanjak.
-* **Output Target:** `dataset/02_perbandingan_p_pd_pi_pid.csv` dan `Grafik 2` (Komparasi 4 kurva RPM & bukaan *throttle*).
+* **Output Target:** `kode/grafik_02_perbandingan_p_pd_pi_pid.png` (Komparasi 4 kurva RPM & bukaan *throttle*).
 
 ---
 
@@ -55,7 +55,7 @@ Seluruh grafik di `kode/`, log CSV di `dataset/`, dan preset di `simulasi/` meng
   * Naikkan $K_p$ secara bertahap hingga kurva RPM berosilasi sinusoidal stabil terus-menerus.
   * Ukur langsung dari grafik: **$K_u$** (nilai $K_p$ saat osilasi stabil) dan **$T_u$** (jarak waktu antar dua puncak gelombang).
   * Hitung parameter PID mentah dengan rumus baku Z-N ($0{,}6 K_u$, $0{,}5 T_u$, $0{,}125 T_u$), lalu bandingkan responsnya dengan **PID *Fine-Tuned*** (yang menurunkan *overshoot* agresif khas Z-N agar nyaman untuk *Cruise Control*).
-* **Output Target:** `dataset/03_ziegler_nichols_osilasi_ku.csv` dan `Grafik 3` (Kurva osilasi $K_u, T_u$ + komparasi Z-N baku vs *fine-tuned*).
+* **Output Target:** `kode/grafik_03_ziegler_nichols_osilasi_ku.png` (Kurva osilasi $K_u, T_u$ + komparasi Z-N baku vs *fine-tuned*).
 
 ---
 
@@ -73,7 +73,7 @@ Seluruh grafik di `kode/`, log CSV di `dataset/`, dan preset di `simulasi/` meng
 * **Sub-Uji *Anti-Windup* (Tanjakan Ekstrem):**
   * Diberikan tanjakan sangat curam ($\theta = +18^\circ$) sementara sehingga *throttle* jenuh mentok di `100%` dan RPM tidak mampu mencapai `1500 RPM`.
   * Membandingkan respon saat tanjakan selesai antara **PID Tanpa *Anti-Windup*** (terjadi lonjakan liar jauh di atas `1500 RPM`) vs **PID Dengan *Anti-Windup*** (kembali mulus dan aman ke `1500 RPM`).
-* **Output Target:** `dataset/04_uji_gangguan_dan_antiwindup.csv` dan `Grafik 4` (Profil gangguan multi-tahap + panel perbandingan *Anti-Windup*).
+* **Output Target:** `kode/grafik_04_uji_gangguan_dan_antiwindup.png` (Profil gangguan multi-tahap + panel perbandingan *Anti-Windup*).
 
 ---
 

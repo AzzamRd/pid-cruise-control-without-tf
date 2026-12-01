@@ -16,7 +16,7 @@ Proyek ini bertujuan menjawab secara tuntas tantangan utama tugas UAS: **bagaima
 * **Pada Proyek UAS Ini (Realita Lapangan):** Fungsi alih $G(s)$ **tidak diketahui** karena beban kendaraan berubah, kemiringan jalan berubah-ubah, gesekan tidak tetap, dan sistem bersifat non-linear. Oleh karena itu, penalaan $K_p, K_i, K_d$ dilakukan secara **eksperimental berbasis respon sensor langsung (*Rotary Encoder / Tachometer*) dan sinyal aktuator (*Driver Motor / Throttle Gas*)**.
 * **Klarifikasi Penting Tim (Anti-Salah Fokus):**
   1. **Bukan *Full* Perhitungan Aljabar Laplace:** Karena $G(s)$ tidak diketahui, tim **tidak** melakukan penurunan $T(s) = \frac{C(s)G(s)}{1+C(s)G(s)}$ atau tabel Routh-Hurwitz. Perhitungan yang ditampilkan adalah **perhitungan empiris dari grafik respon** (membaca $L, T$ atau $K_u, T_u$ untuk menghitung $K_p, K_i, K_d$) serta **hitungan diskrit error** ($e[k] = 1500 - \text{RPM}[k]$).
-  2. **Tidak Wajib Mencari Dataset Eksternal:** Tugas ini bukan *Machine Learning*, sehingga tidak butuh dataset besar dari luar. Data kurva respon uji coba dihasilkan langsung oleh skrip simulasi Python kelompok sendiri (disimpan ringkas ke `dataset/` sebagai bukti empiris untuk grafik & tabel).
+  2. **Tidak Wajib Mencari Dataset Eksternal:** Tugas ini bukan *Machine Learning*, sehingga tidak butuh dataset besar dari luar. Kurva respon uji coba dan angka metriknya dihasilkan langsung oleh skrip simulasi Python kelompok sendiri di folder `kode/`.
   3. **Komunikasi Konsep yang Mudah Dipahami:** Seluruh anggota menyepakati narasi intuitif **"PID = Otak Pengemudi Otomatis dengan 3 Kacamata Waktu"** ($P$ = kondisi *sekarang*, $I$ = ingatan *masa lalu* agar tahan tanjakan, $D$ = rem prediksi *masa depan* agar tidak *overshoot*).
 
 ### Peta Aplikasi Nyata PID & Posisi Topik Kelompok
@@ -33,7 +33,7 @@ Karena instruksi membebaskan eksplorasi **dengan media apa saja**, luaran proyek
   2. **Slide Presentasi Visual (`.pptx` / `.pdf`):** Berisi diagram blok *black-box*, alur langkah, grafik respon, dan cuplikan kode implementasi.
 * **Output Nilai Tambah (Memperkuat Nilai Eksplorasi & Demo Dosen):**
   3. **Simulator Web Interaktif (`simulasi/`):** Demo *live* pengendalian motor / mobil *Cruise Control* (`1500 RPM`) tanpa menampilkan model Laplace (*Black-Box Mode*), lengkap dengan *slider* $K_p, K_i, K_d$ dan tombol gangguan tanjakan, beban berat, serta gesekan.
-  4. **Skrip, Dataset Log, & Grafik Komputasi Python (`kode/` & `dataset/`):** Simulasi skenario uji *Open-Loop Bump Test*, penalaan empiris (*Trial & Error* & Z-N), perbandingan P vs PD vs PI vs PID, demonstrasi *Anti-Windup*, serta log CSV pendukung.
+  4. **Skrip & Grafik Komputasi Python (`kode/`):** Simulasi skenario uji *Open-Loop Bump Test*, penalaan empiris (*Trial & Error* & Z-N), perbandingan P vs PD vs PI vs PID, serta demonstrasi *Anti-Windup*.
   5. **Naskah Laporan Ringkas (`laporan/`):** Dokumen pendamping (LaTeX/PDF atau Markdown) berisi konsep lengkap, analisis skenario gangguan, dan panduan Q&A jika dosen meminta unggahan berkas arsip.
 
 ---
@@ -44,15 +44,12 @@ Agar seluruh aset, kode simulasi, dan bahan presentasi rapi mengikuti standar re
 
 ```text
 03_proyek_cbl/uas/
-├── README.md                                       <-- Panduan ruang kerja & alur data
+├── README.md                                       <-- Panduan ruang kerja & alur aset
 ├── tugas_pid_tanpa_fungsi_alih_cruise_control.md   <-- Spesifikasi tugas, topik, & konsep dasar
 ├── masterplan_proyek_uas_pid_cruise_control.md     <-- Dokumen masterplan & jadwal tim (file ini)
 │
-├── dataset/                                        <-- Data mentah & log eksperimen (.csv / .json)
-│   └── (bump test Kurva S, data Ku/Tu, log gangguan tanjakan)
-│
-├── kode/                                           <-- Skrip Python eksperimen, C++/Arduino, & aset grafik
-│   └── (simulasi_cruise_control_blackbox.py, pid_arduino.ino, grafik 300 DPI)
+├── kode/                                           <-- Skrip Python eksperimen, C++/Arduino, & grafik 300 DPI
+│   └── (simulasi_cruise_control_blackbox.py, pid_arduino.ino, grafik_*.png)
 │
 ├── simulasi/                                       <-- Media Eksplorasi Utama: Web App Interaktif
 │   └── (index.html, style.css, app.js, run_simulasi.sh)
@@ -61,7 +58,9 @@ Agar seluruh aset, kode simulasi, dan bahan presentasi rapi mengikuti standar re
 │
 ├── presentasi/                                     <-- Bahan tayang presentasi minggu ini (.pptx / .pdf)
 │
-└── referensi/                                      <-- Jurnal, datasheet sensor/aktuator, & rujukan luar
+└── referensi/                                      <-- Teori model-free PID, komponen, & spesifikasi uji
+    ├── 01_referensi_pid_model_free_dan_komponen.md
+    └── 02_spesifikasi_skenario_uji_1500rpm.md
 ```
 
 ---
@@ -115,10 +114,9 @@ gantt
 
 #### Fase 2: Pembangunan Simulator & Grafik Eksperimental *(Rabu – Kamis, 2–3 Desember 2026)*
 * **Aktivitas:**
-  1. **Skrip Python (`kode/` & `dataset/`):**
+  1. **Skrip Python (`kode/`):**
      * Membuat model *plant* kendaraan/motor nyata yang **disembunyikan** dari algoritma kontroler (*black-box* dengan non-linearitas hambatan udara + torsi + perubahan kemiringan jalan $\theta(t)$).
-     * Mengekspor ringkasan data respon uji coba ke folder `dataset/` (CSV opsional sebagai bukti empiris untuk konsistensi tabel hitungan di laporan & slide).
-     * Menghasilkan 4 grafik kunci beresolusi tinggi:
+     * Menghasilkan tabel metrik kuantitatif di terminal dan 4 grafik kunci beresolusi tinggi (300 DPI):
        - **Grafik 1:** *Open-Loop Bump Test* (menunjukkan perubahan kecepatan terhadap throttle tetap serta pengaruh kemiringan jalan tanpa kendali).
        - **Grafik 2:** Proses *Tuning* Empiris ($K_p$ saja $\to$ *steady-state error* saat menanjak; $K_p + K_i$ $\to$ error hilang di `1500 RPM`; PID penuh $\to$ respon cepat dan minim lonjakan).
        - **Grafik 3:** Penemuan $K_u$ dan $T_u$ secara eksperimental (osilasi kontinu tanpa Routh-Hurwitz).
