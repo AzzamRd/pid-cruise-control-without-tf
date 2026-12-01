@@ -70,7 +70,7 @@
     citecolor=secondaryblue,
     urlcolor=secondaryblue,
     pdftitle={Laporan Tugas UAS Sistem Pengaturan - PID Tanpa Fungsi Transfer (Cruise Control 1500 RPM)},
-    pdfauthor={Kelompok Topik 3 - S1 Fisika Universitas Airlangga}
+    pdfauthor={Kelompok Cruise Control - S1 Fisika Universitas Airlangga}
 }
 
 % ==============================================================================
@@ -101,7 +101,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\textit{Sistem Pengaturan I (FIE 308)}}
-\fancyhead[R]{\footnotesize\textit{Kelompok Topik 3 --- Cruise Control 1500 RPM}}
+\fancyhead[R]{\footnotesize\textit{PID Tanpa Fungsi Transfer --- Cruise Control 1500 RPM}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 
@@ -145,9 +145,8 @@
     {\large \textbf{(TUGAS UJIAN AKHIR SEMESTER 2026)}}\\[0.2cm]
     \rule{\textwidth}{1.5pt}\\[0.4cm]
 
-    {\large \textbf{Topik 3: Pengaturan Kecepatan Motor / \textit{Cruise Control} (1500 RPM)}}\\[0.15cm]
-    {\normalsize (Konsep, Langkah-Langkah Penalaan Empiris \textit{Black-Box}, Simulasi, dan Implementasi Mikrokontroler)}\\[0.3cm]
-    {\large Kelompok: Topik 3}\\[0.55cm]
+    {\large \textbf{Pengaturan Kecepatan Motor / \textit{Cruise Control} (1500 RPM)}}\\[0.15cm]
+    {\normalsize (Konsep, Langkah-Langkah Penalaan Empiris \textit{Black-Box}, Simulasi, dan Implementasi Mikrokontroler)}\\[0.6cm]
 
     % Logo Resmi Universitas Airlangga
     \includegraphics[width=4.6cm,height=4.6cm,keepaspectratio]{logo-unair.png}\\[0.55cm]
@@ -188,10 +187,10 @@
 \pagenumbering{roman}
 \setcounter{page}{2}
 
-\chapter*{IDENTITAS KELOMPOK DAN SPESIFIKASI TOPIK}
-\addcontentsline{toc}{chapter}{IDENTITAS KELOMPOK DAN SPESIFIKASI TOPIK}
+\chapter*{IDENTITAS KELOMPOK}
+\addcontentsline{toc}{chapter}{IDENTITAS KELOMPOK}
 
-Laporan ini disusun untuk memenuhi penugasan akhir mata kuliah \textbf{Sistem Pengaturan I (FIE 308)} mengenai \textit{konsep, langkah-langkah, dan penggunaan sistem kontrol PID pada suatu proses yang tidak diketahui persamaan Laplace Fungsi Transfer-nya}.
+Laporan ini berjudul \textbf{\textit{``Kontrol PID Tanpa Persamaan Laplace Fungsi Transfer pada Pengaturan Kecepatan Motor / Cruise Control (1500 RPM)''}} dan disusun untuk memenuhi penugasan akhir mata kuliah \textbf{Sistem Pengaturan I (FIE 308)} mengenai konsep, langkah-langkah penalaan empiris, dan aplikasi kontroler PID pada proses nyata tanpa fungsi transfer Laplace.
 
 \begin{table}[H]
 \centering
@@ -202,7 +201,7 @@ Laporan ini disusun untuk memenuhi penugasan akhir mata kuliah \textbf{Sistem Pe
 \hline
 \textbf{No} & \textbf{Nama Mahasiswa} & \textbf{NIM} & \textbf{Fokus Peran Kerja \& Bagian Presentasi} \\ \hline
 1 & Fahrunnisak Lailatul Isnaini & 182231066 & Koordinator jadwal \& pembuka: konsep PID, kelemahan ON-OFF, aplikasi nyata, \& urgensi \textit{model-free PID}. \\ \hline
-2 & Caroline Putri Kadri & 182241052 & Arsitektur Topik 3: diagram blok \textit{Cruise Control} (\texttt{1500 RPM}), sensor, aktuator, \& gangguan. \\ \hline
+2 & Caroline Putri Kadri & 182241052 & Arsitektur sistem: diagram blok \textit{Cruise Control} (\texttt{1500 RPM}), sensor, aktuator, \& gangguan. \\ \hline
 3 & Naufal Lutfian Hakim & 182241015 & Langkah 1--2: pemetaan \textit{black-box} \& uji \textit{Open-Loop Bump Test} (Kurva Reaksi S). \\ \hline
 4 & Dina Renanti Sitompul & 182241038 & Langkah 3A: penalaan manual \textit{Trial \& Error} ($K_p \to K_i \to K_d$) berpedoman Slide 25. \\ \hline
 5 & Dwi Safaatin & 182241025 & Langkah 3B--C: metode empiris \textit{Ziegler-Nichols} Tipe 1 ($L, T, K$) \& Tipe 2 ($K_u, T_u$). \\ \hline
@@ -210,23 +209,8 @@ Laporan ini disusun untuk memenuhi penugasan akhir mata kuliah \textbf{Sistem Pe
 7 & Muhammad Azzam Rahmadani & 182221041 & Simulasi Python \textit{black-box}, simulator web interaktif (\textit{live demo}), \& integrasi laporan. \\ \hline
 \end{tabular}%
 }
-\caption{Daftar anggota dan distribusi fokus peran Kelompok Topik 3.}
+\caption{Daftar anggota dan distribusi fokus peran kelompok.}
 \label{tab:identitas_tim}
-\end{table}
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.28}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|c|l|l|l|l|p{4.3cm}|}
-\hline
-\textbf{No} & \textbf{Aplikasi / Sistem} & \textbf{Target (\textit{Set Point})} & \textbf{Sensor (\textit{Feedback})} & \textbf{Aktuator} & \textbf{Gangguan (\textit{Disturbance})} \\ \hline
-\textbf{3} & \textbf{Kecepatan Motor / \textit{Cruise Control}} & Putaran stabil (misal \texttt{1500 RPM}) & \textit{Rotary Encoder} / \textit{Tachometer} & \textit{Driver} motor / \textit{Throttle} gas & Tanjakan jalan, gesekan, dan beban berat terus berubah. \\ \hline
-\end{tabular}%
-}
-\caption{Spesifikasi resmi Topik Nomor 3 yang menjadi objek studi kasus kelompok.}
-\label{tab:spesifikasi_topik}
 \end{table}
 
 \newpage
@@ -429,7 +413,7 @@ Jika uji terbuka tidak diinginkan, penalaan dilakukan langsung pada mode tertutu
 \label{tab:zn_rules}
 \end{table}
 
-\section{Komponen Perangkat Keras Topik 3 (\textit{Cruise Control} 1500 RPM)}
+\section{Komponen Perangkat Keras Sistem \textit{Cruise Control} (1500 RPM)}
 \begin{enumerate}[label=\arabic*.]
     \item \textbf{Sensor (\textit{Rotary Encoder / Tachometer}):} Menghasilkan $\Delta N$ pulsa digital selama interval $T_s$ dengan resolusi $\mathrm{PPR}$ (\textit{Pulses Per Revolution}). Kecepatan putar dihitung melalui:
     \begin{equation}
@@ -448,7 +432,7 @@ Jika uji terbuka tidak diinginkan, penalaan dilakukan langsung pada mode tertutu
 \chapter{METODOLOGI DAN LANGKAH-LANGKAH PENGGUNAAN PID TANPA FUNGSI TRANSFER}
 
 \section{Arsitektur Lingkar Tertutup \textit{Black-Box Cruise Control}}
-Gambar \ref{fig:blok_blackbox} memperlihatkan struktur sistem kendali umpan balik untuk Topik 3 di mana bagian \textit{plant} motor/kendaraan diperlakukan sebagai kotak hitam yang tidak diketahui persamaan Laplace-nya.
+Gambar \ref{fig:blok_blackbox} memperlihatkan struktur sistem kendali umpan balik untuk pengaturan kecepatan motor / \textit{Cruise Control} di mana bagian \textit{plant} motor/kendaraan diperlakukan sebagai kotak hitam yang tidak diketahui persamaan Laplace-nya.
 
 \begin{figure}[H]
 \centering
@@ -645,7 +629,7 @@ Seluruh validasi numerik di atas dilengkapi dua perangkat lunak pendukung pada r
 \chapter{KESIMPULAN DAN SARAN}
 
 \section{Kesimpulan}
-Berdasarkan kajian konseptual, perancangan langkah operasional, simulasi \textit{black-box} Python, dan pengembangan simulator web interaktif untuk Topik 3 (\textbf{Kecepatan Motor / \textit{Cruise Control} \texttt{1500 RPM}}), disimpulkan bahwa:
+Berdasarkan kajian konseptual, perancangan langkah operasional, simulasi \textit{black-box} Python, dan pengembangan simulator web interaktif untuk pengaturan \textbf{Kecepatan Motor / \textit{Cruise Control} (\texttt{1500 RPM})}, disimpulkan bahwa:
 \begin{enumerate}[label=\arabic*.]
     \item Kontroler PID tidak memerlukan persamaan Laplace Fungsi Transfer $G(s)$ untuk beroperasi, karena bekerja murni di domain waktu menggunakan galat seketika $e(t) = r(t) - y(t)$, waktu cuplik $T_s$, dan batas aktuator $[u_{\min}, u_{\max}]$, tanpa perlu mengetahui massa, inersia, gesekan, maupun sudut tanjakan internal \textit{plant}.
     \item Penerapan PID pada proses \textit{black-box} ditempuh melalui \textbf{4 langkah sistematis}: (1) pemetaan variabel \textit{black-box} (target, sensor, aktuator, gangguan), (2) uji respon terbuka (\textit{open-loop bump test}), (3) penalaan empiris ($K_p, K_i, K_d$) menggunakan \textit{Trial \& Error} terarah Slide 25, \textit{Ziegler-Nichols} Tipe 1 ($L, T, K$), atau \textit{Ziegler-Nichols} Tipe 2 ($K_u, T_u$), serta (4) diskretisasi digital dengan tapis LPF, \textit{derivative-on-measurement}, dan \textit{anti-windup}.
