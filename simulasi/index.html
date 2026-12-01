@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator PID Tanpa Fungsi Transfer — Cruise Control 1500 RPM | Kelompok Topik 3</title>
+  <meta name="description" content="Simulator Interaktif Kontrol PID Model-Free (Tanpa Persamaan Laplace Fungsi Transfer) untuk Aplikasi Kecepatan Motor / Cruise Control 1500 RPM — S1 Fisika Universitas Airlangga.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>FIE 308 • SISTEM PENGATURAN I • TOPIK #3</span>
+        </div>
+        <h1 class="app-title">Black-Box PID Cruise Control Simulator</h1>
+        <p class="app-subtitle">Kontrol Kecepatan Motor / <em>Cruise Control</em> (1500 RPM) <strong>Tanpa Persamaan Laplace Fungsi Transfer G(s)</strong></p>
+      </div>
+      <div class="header-right">
+        <div class="team-card">
+          <div class="team-header">
+            <span class="team-tag">KELOMPOK TOPIK 3</span>
+            <span class="univ-tag">S1 FISIKA UNAIR</span>
+          </div>
+          <div class="team-members">
+            <span>Caroline P. K.</span>
+            <span>Naufal L. H.</span>
+            <span>Hendra M.</span>
+            <span>Fahrunnisak L. I.</span>
+            <span>Dina R. S.</span>
+            <span>Dwi S.</span>
+            <span class="active-user">M. Azzam R.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Preset Experiment Banner -->
+    <nav class="action-banner" aria-label="Preset Skenario Uji">
+      <div class="banner-info">
+        <span class="badge-cyan">Mode Black-Box:</span>
+        <span>Kontroler hanya membaca <strong>Rotary Encoder (RPM)</strong> &amp; mengatur <strong>Throttle / PWM (0–100%)</strong></span>
+      </div>
+      <div class="preset-group" role="group" aria-label="Preset Penalaan PID">
+        <button type="button" id="preset-openloop" class="preset-btn">1. Open-Loop (50%)</button>
+        <button type="button" id="preset-ponly" class="preset-btn">2. P-Only (Error Tanjakan)</button>
+        <button type="button" id="preset-pi" class="preset-btn">3. PI Controller</button>
+        <button type="button" id="preset-ku" class="preset-btn">4. Osilasi Kritis Z-N (Ku)</button>
+        <button type="button" id="preset-optimal" class="preset-btn active">5. PID Optimal (Fine-Tuned)</button>
+      </div>
+    </nav>
+
+    <!-- Main Dashboard Grid -->
+    <main class="main-grid">
+      <!-- Left Sidebar: Controls -->
+      <aside class="sidebar-panel">
+        <!-- Card 1: PID Tuning Controls (Model-Free) -->
+        <section class="glass-card">
+          <div class="card-header">
+            <h2>🎛️ Penalaan Empiris PID (Tanpa G(s))</h2>
+            <button type="button" id="btn-reset-pid" class="icon-btn" title="Reset ke PID Optimal" aria-label="Reset ke PID Optimal">↺</button>
+          </div>
+          <div class="controls-body">
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-sp">Target Set Point (<em>r</em>)</label>
+                <div class="val-badge"><span id="val-sp">1500</span> RPM</div>
+              </div>
+              <input type="range" id="slider-sp" min="500" max="2200" step="50" value="1500">
+            </div>
+
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-kp">Proporsional (<strong>K<sub>p</sub></strong> — Sekarang)</label>
+                <div class="val-badge"><span id="val-kp">0.200</span></div>
+              </div>
+              <input type="range" id="slider-kp" min="0.00" max="0.50" step="0.005" value="0.20">
+            </div>
+
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-ki">Integral (<strong>K<sub>i</sub></strong> — Masa Lalu)</label>
+                <div class="val-badge"><span id="val-ki">0.150</span></div>
+              </div>
+              <input type="range" id="slider-ki" min="0.00" max="0.50" step="0.005" value="0.15">
+            </div>
+
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-kd">Derivatif (<strong>K<sub>d</sub></strong> — Rem Depan)</label>
+                <div class="val-badge"><span id="val-kd">0.060</span></div>
+              </div>
+              <input type="range" id="slider-kd" min="0.00" max="0.15" step="0.002" value="0.06">
+            </div>
+
+            <div class="toggles-row">
+              <label class="check-label" for="chk-pid-active">
+                <input type="checkbox" id="chk-pid-active" checked>
+                <span>PID Aktif (Closed-Loop)</span>
+              </label>
+              <label class="check-label" for="chk-anti-windup">
+                <input type="checkbox" id="chk-anti-windup" checked>
+                <span>Anti-Windup</span>
+              </label>
+              <label class="check-label" for="chk-noise">
+                <input type="checkbox" id="chk-noise" checked>
+                <span>Noise Encoder</span>
+              </label>
+            </div>
+
+            <div class="param-control" id="manual-throttle-box" hidden>
+              <div class="param-label-row">
+                <label for="slider-manual-u">Throttle Manual (Mode Open-Loop)</label>
+                <div class="val-badge"><span id="val-manual-u">50</span> %</div>
+              </div>
+              <input type="range" id="slider-manual-u" min="0" max="100" step="1" value="50">
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: External Disturbances -->
+        <section class="glass-card">
+          <div class="card-header">
+            <h2>⛰️ Gangguan Jalan &amp; Beban Nyata</h2>
+            <button type="button" id="btn-clear-dist" class="icon-btn" title="Normalkan Jalan" aria-label="Normalkan Jalan">↺</button>
+          </div>
+          <div class="controls-body">
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-slope">Kemiringan Jalan (&theta;)</label>
+                <div class="val-badge"><span id="val-slope">0</span>°</div>
+              </div>
+              <input type="range" id="slider-slope" min="-8" max="32" step="1" value="0">
+            </div>
+
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-load">Beban Berat (Massa Muatan)</label>
+                <div class="val-badge"><span id="val-load">1.0</span>x</div>
+              </div>
+              <input type="range" id="slider-load" min="1.0" max="1.8" step="0.1" value="1.0">
+            </div>
+
+            <div class="param-control">
+              <div class="param-label-row">
+                <label for="slider-friction">Gesekan &amp; Hambatan</label>
+                <div class="val-badge"><span id="val-friction">1.0</span>x</div>
+              </div>
+              <input type="range" id="slider-friction" min="1.0" max="2.0" step="0.1" value="1.0">
+            </div>
+
+            <div class="dist-quick-btns">
+              <button type="button" id="btn-hill-8" class="btn-chip">⛰️ Tanjakan +8°</button>
+              <button type="button" id="btn-hill-32" class="btn-chip danger">🔥 Tanjakan Ekstrem +32°</button>
+              <button type="button" id="btn-downhill" class="btn-chip info">⬇️ Turunan -6°</button>
+              <button type="button" id="btn-heavy" class="btn-chip warn">📦 Beban +40% &amp; Gesekan</button>
+            </div>
+
+            <button type="button" id="btn-auto-profile" class="btn btn-auto">
+              🛣️ Jalankan Profil Jalan Otomatis (45s)
+            </button>
+          </div>
+        </section>
+
+        <!-- Card 3: Live P, I, D Component Readout -->
+        <section class="glass-card">
+          <div class="card-header">
+            <h2>🔍 Bedah Sinyal PID Real-Time</h2>
+            <span class="status-badge" id="status-mode">CLOSED-LOOP</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="m-label">Sensor Encoder (y)</span>
+              <span class="m-value cyan" id="live-rpm">0 RPM</span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Galat Error (r - y)</span>
+              <span class="m-value" id="live-err">+1500 RPM</span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Aksi P (Sekarang)</span>
+              <span class="m-value amber" id="live-p">0.0 %</span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Aksi I (Masa Lalu)</span>
+              <span class="m-value emerald" id="live-i">0.0 %</span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Aksi D (Rem Depan)</span>
+              <span class="m-value purple" id="live-d">0.0 %</span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Aktuator Throttle</span>
+              <span class="m-value" id="live-u">0.0 % (PWM 0)</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Content Area: Animation + Dual Real-Time Charts + Academic Tabs -->
+      <section class="content-panel">
+        <!-- Physics Animation Canvas -->
+        <div class="glass-card sim-card">
+          <div class="sim-header">
+            <div>
+              <h2>🚗 Animasi Fisika Kendaraan / Motor &amp; Takometer</h2>
+              <p class="sim-sub">Plant Fisika Tersembunyi (Non-Linear + Jeda Waktu + Gangguan Jalan)</p>
+            </div>
+            <div class="playback-controls">
+              <button type="button" id="btn-play-pause" class="btn btn-primary">⏸ Pause</button>
+              <button type="button" id="btn-restart" class="btn btn-outline">↺ Start Ulang (t=0)</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="vehicle-canvas" width="920" height="250" aria-label="Animasi kendaraan cruise control dan takometer"></canvas>
+            <div class="canvas-hud">
+              <span class="hud-pill">t = <strong id="hud-time">0.0</strong> s</span>
+              <span class="hud-pill" id="hud-profile-label">Jalan Datar (0°)</span>
+              <span class="hud-pill" id="hud-sat-badge" hidden>⚠️ AKTUATOR JENUH 100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Telemetry Charts -->
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>📈 Grafik Respon Kecepatan Putar (RPM) &amp; Sinyal Throttle (%)</h3>
+              <p class="sim-sub">Pita hijau = toleransi stabil ±2% di sekitar target. Amati suku <strong>Integral I(t)</strong> naik otomatis saat menanjak!</p>
+            </div>
+            <div class="chart-legend">
+              <span class="leg-item"><i class="dot cyan"></i>RPM Aktual</span>
+              <span class="leg-item"><i class="dot white"></i>Target</span>
+              <span class="leg-item"><i class="dot blue"></i>Throttle Total (%)</span>
+              <span class="leg-item"><i class="dot amber"></i>Suku Integral I (%)</span>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chart-rpm" width="920" height="215" aria-label="Grafik kecepatan putar RPM terhadap waktu"></canvas>
+            <canvas id="chart-u" width="920" height="125" aria-label="Grafik throttle dan integral terhadap waktu"></canvas>
+          </div>
+        </div>
+
+        <!-- Accessible Presentation Tabs (Modern Web Guidance) -->
+        <div class="glass-card tabs-card">
+          <div class="tablist" role="tablist" aria-label="Penjelasan Materi Presentasi Topik 3">
+            <button type="button" role="tab" id="tab-konsep" aria-selected="true" class="tab-btn">
+              💡 3 Kacamata Waktu PID
+            </button>
+            <button type="button" role="tab" id="tab-langkah" aria-selected="false" class="tab-btn">
+              🧭 4 Langkah Tanpa Laplace
+            </button>
+            <button type="button" role="tab" id="tab-demo" aria-selected="false" class="tab-btn">
+              🎯 Skenario Demo Presentasi
+            </button>
+            <button type="button" role="tab" id="tab-arduino" aria-selected="false" class="tab-btn">
+              🔌 Kode Mikrokontroler
+            </button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-konsep" tabindex="0">
+            <div class="tab-panel-inner">
+              <h4>Mengapa PID Bekerja Tanpa Persamaan Laplace G(s)?</h4>
+              <p>Kontroler PID bekerja langsung di domain waktu menggunakan galat <code>e(t) = Target (1500 RPM) - Sensor Encoder</code>:</p>
+              <ul class="bullet-list">
+                <li><strong>P (Proporsional — Kondisi SEKARANG):</strong> Makin jauh di bawah 1500 RPM, makin dalam gas ditekan. Namun P sendirian <em>pasti menyisakan error di tanjakan</em> karena jika error = 0, dorongan P hilang.</li>
+                <li><strong>I (Integral — Ingatan MASA LALU):</strong> Terus mengakumulasi sisa error sehingga bukaan gas bertambah perlahan hingga putaran kembali tepat mengunci <strong>1500 RPM</strong> saat menanjak atau beban bertambah.</li>
+                <li><strong>D (Derivatif — Rem Prediksi MASA DEPAN):</strong> Melihat laju kenaikan RPM; langsung mengerem bukaan gas sebelum melampaui 1500 RPM agar bebas <em>overshoot</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-langkah" hidden="until-found">
+            <div class="tab-panel-inner">
+              <h4>4 Langkah Penggunaan PID pada Proses Black-Box:</h4>
+              <ol class="bullet-list">
+                <li><strong>Identifikasi Sinyal Black-Box:</strong> Tetapkan target (<code>1500 RPM</code>), sensor (<em>Rotary Encoder</em>), aktuator (<em>Driver PWM / Throttle</em>), dan batas operasinya (<code>0–100%</code>).</li>
+                <li><strong>Uji Terbuka (Open-Loop Bump Test):</strong> Cek polaritas aksi, ukur jeda waktu <code>L</code> dan konstanta waktu <code>T</code> dari Kurva S (di plant ini: <code>L ≈ 0.30 s</code>, <code>T ≈ 2.18 s</code>, <code>K = 30 RPM/%</code>).</li>
+                <li><strong>Penalaan Empiris (Tanpa Aljabar Laplace):</strong> Gunakan <em>Trial &amp; Error</em> (Slide 25: <code>Kp → Ki → Kd</code>) atau <em>Ziegler-Nichols Tipe 2</em> (naikkan <code>Kp</code> hingga osilasi stabil di <code>Ku = 0.415</code>, <code>Tu = 1.31 s</code>), lalu lakukan <em>fine-tuning</em>.</li>
+                <li><strong>Implementasi Diskrit &amp; Proteksi:</strong> Gunakan waktu cuplik <code>Ts = 20 ms</code>, filter <em>low-pass</em> pada encoder, <em>derivative-on-measurement</em>, dan <strong>Anti-Windup</strong> agar aman saat aktuator jenuh 100%.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-demo" hidden="until-found">
+            <div class="tab-panel-inner">
+              <h4>Urutan Klik Saat Demo Live di Hadapan Dosen (3–4 Menit):</h4>
+              <ol class="bullet-list">
+                <li>Klik <strong>1. Open-Loop (50%)</strong> &rarr; tunggu stabil di 1500 RPM &rarr; klik <strong>⛰️ Tanjakan +8°</strong>. Tunjukkan bahwa tanpa umpan balik, RPM anjlok permanen!</li>
+                <li>Klik <strong>2. P-Only</strong> dengan tanjakan masih aktif &rarr; tunjukkan RPM naik, tapi tertahan di ~1294 RPM (<em>steady-state error</em> permanen).</li>
+                <li>Klik <strong>4. Osilasi Kritis Z-N (Ku)</strong> di jalan datar &rarr; tunjukkan bagaimana <code>Ku = 0.415</code> &amp; <code>Tu = 1.31 s</code> dibaca langsung dari osilasi takometer tanpa Routh-Hurwitz!</li>
+                <li>Klik <strong>5. PID Optimal</strong> lalu klik <strong>🛣️ Jalankan Profil Jalan Otomatis (45s)</strong> &rarr; tunjukkan bagaimana kurva hijau mengunci <code>1500 RPM</code> melewati tanjakan, beban berat, dan turunan.</li>
+                <li>(Bonus Q&amp;A) Matikan centang <strong>Anti-Windup</strong> lalu klik <strong>🔥 Tanjakan Ekstrem +32°</strong> selama ~6 detik lalu klik Reset Jalan &rarr; lihat lonjakan liar akibat <em>windup</em> dibanding saat Anti-Windup aktif!</li>
+              </ol>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-arduino" hidden="until-found">
+            <div class="tab-panel-inner">
+              <h4>Inti Algoritma Mikrokontroler (Lengkapnya di <code>kode/pid_cruise_control_arduino.ino</code>):</h4>
+              <pre class="code-block">float current_rpm = (delta_pulses / (ENCODER_PPR * TS_SEC)) * 60.0;
+float error       = setpoint_rpm - current_rpm;
+
+float p_term = Kp * error;
+rpm_filtered = (LPF_ALPHA * current_rpm) + ((1.0 - LPF_ALPHA) * prev_rpm_f);
+float d_term = -Kd * (rpm_filtered - prev_rpm_f) / TS_SEC;
+
+float cand_i = integral_term + (Ki * error * TS_SEC);
+float u_raw  = p_term + cand_i + d_term;
+if (!((u_raw > 100.0 && error > 0) || (u_raw < 0.0 && error < 0))) {
+  integral_term = cand_i; // Proteksi Anti-Windup
+}
+float throttle_pct = constrain(p_term + integral_term + d_term, 0.0, 100.0);
+analogWrite(PIN_MOTOR_PWM, round((throttle_pct / 100.0) * 255.0));</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

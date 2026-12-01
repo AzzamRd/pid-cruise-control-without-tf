@@ -112,19 +112,14 @@ gantt
   3. Koordinasi grup WA: mengirim template pembagian peran 7 anggota & mendata jadwal kelonggaran untuk presentasi minggu ini.
 * **Output:** Paket referensi & spesifikasi uji Fase 1 rampung; siap masuk Fase 2 (`kode/` & `simulasi/`).
 
-#### Fase 2: Pembangunan Simulator & Grafik Eksperimental *(Rabu – Kamis, 2–3 Desember 2026)*
-* **Aktivitas:**
-  1. **Skrip Python (`kode/`):**
-     * Membuat model *plant* kendaraan/motor nyata yang **disembunyikan** dari algoritma kontroler (*black-box* dengan non-linearitas hambatan udara + torsi + perubahan kemiringan jalan $\theta(t)$).
-     * Menghasilkan tabel metrik kuantitatif di terminal dan 4 grafik kunci beresolusi tinggi (300 DPI):
-       - **Grafik 1:** *Open-Loop Bump Test* (menunjukkan perubahan kecepatan terhadap throttle tetap serta pengaruh kemiringan jalan tanpa kendali).
-       - **Grafik 2:** Proses *Tuning* Empiris ($K_p$ saja $\to$ *steady-state error* saat menanjak; $K_p + K_i$ $\to$ error hilang di `1500 RPM`; PID penuh $\to$ respon cepat dan minim lonjakan).
-       - **Grafik 3:** Penemuan $K_u$ dan $T_u$ secara eksperimental (osilasi kontinu tanpa Routh-Hurwitz).
-       - **Grafik 4:** Uji Ketahanan Gangguan (*Disturbance Rejection*): jalan datar $\to$ tanjakan curam $\to$ beban bertambah $\to$ jalan turun, memperlihatkan PID mempertahankan `1500 RPM`.
+#### Fase 2: Pembangunan Simulator & Grafik Eksperimental *(Selesai — Teruji 5/5 Unit Test & Siap Demo Offline)*
+* **Aktivitas & Keluaran:**
+  1. **Skrip Python & Arduino (`kode/`):**
+     * [simulasi_cruise_control_blackbox.py](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/kode/simulasi_cruise_control_blackbox.py) — *Hidden Black-Box Plant* non-linear + *Model-Free PID* mengeksekusi 4 skenario uji dan menghasilkan 4 grafik 300 DPI (tersimpan di `kode/` dan `laporan/`).
+     * [pid_cruise_control_arduino.ino](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/kode/pid_cruise_control_arduino.ino) — Implementasi mikrokontroler lengkap (*Rotary Encoder* interrupt, LPF, *derivative-on-measurement*, *anti-windup*, PWM 8-bit).
+     * [test_simulation.py](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/kode/test_simulation.py) — 5 unit test otomatis (semua lulus).
   2. **Simulator Web Interaktif (`simulasi/`):**
-     * Antarmuka visual modern (dashboard gelap seperti simulator UTS) menampilkan animasi motor/mobil menaiki jalan datar/tanjakan, jarum takometer (`0–2500 RPM`), grafik *real-time* RPM vs Target `1500 RPM`, dan grafik bukaan *Throttle* (`0–100%`).
-     * Slider tuning $K_p, K_i, K_d$ + tombol uji cepat (*Preset Open-Loop*, *P-Only*, *Osilasi Z-N*, *PID Optimal*, serta tombol gangguan *Tanjakan Jalan*, *Beban Berat*, *Gesekan Tinggi*).
-* **Output:** Skrip Python berjalan mulus + 4 grafik 300 DPI + Simulator web siap didemokan *offline/localhost*.
+     * [index.html](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/index.html), [style.css](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/style.css), [app.js](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/app.js), & [run_simulasi.sh](file:///home/azzam/Documents/sistem/03_proyek_cbl/uas/simulasi/run_simulasi.sh) — Animasi kendaraan di jalan miring dinamis, takometer analog/digital, grafik ganda *real-time* (RPM + Throttle & Integral), preset 5 mode uji, tombol gangguan + profil otomatis 45 detik, dan tab panduan presentasi (100% *offline-ready*).
 
 #### Fase 3: Penyusunan Deck Presentasi & Dokumentasi *(Kamis, 3 Desember 2026)*
 * **Aktivitas:**
@@ -189,7 +184,7 @@ Setiap anggota wajib memahami jawaban inti atas pertanyaan-pertanyaan kritis ber
 ## 7. Checklist Kesiapan Akhir Sebelum Presentasi
 
 - [ ] Seluruh 7 anggota sudah memilih/mengonfirmasi jadwal presentasi untuk dilaporkan ke dosen.
-- [ ] Kode Python simulasi di `03_proyek_cbl/uas/kode/` berjalan tanpa error dan menghasilkan grafik yang jelas.
-- [ ] Simulator web di `03_proyek_cbl/uas/simulasi/` dapat dibuka lancar di browser laptop presentasi (tanpa ketergantungan internet).
+- [x] Kode Python simulasi di `03_proyek_cbl/uas/kode/` berjalan tanpa error dan menghasilkan 4 grafik 300 DPI + lolos 5/5 unit test.
+- [x] Simulator web di `03_proyek_cbl/uas/simulasi/` dapat dibuka lancar secara *offline* / via `run_simulasi.sh` (tanpa ketergantungan internet).
 - [ ] Slide presentasi telah ditinjau bersama seluruh anggota (`CAROLINE`, `NAUFAL`, `HENDRA`, `FAHRUNNISAK`, `DINA`, `DWI`, `AZZAM`).
 - [ ] Gladi resik pembagian bicara (~15–20 menit total) dan simulasi tanya jawab sudah dijalankan.
