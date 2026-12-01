@@ -5,7 +5,8 @@
 % ==============================================================================
 \usepackage[utf8]{inputenc}
 \usepackage[indonesian]{babel}
-\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath} % Times New Roman resmi Departemen Fisika UNAIR
 \usepackage{geometry}
 \geometry{
     top=2.8cm,
@@ -133,49 +134,51 @@
 \begin{document}
 
 % ==============================================================================
-% HALAMAN SAMPUL (COVER)
+% HALAMAN SAMPUL (FORMAT RESMI DEPARTEMEN FISIKA UNAIR)
 % ==============================================================================
 \begin{titlepage}
 \begin{center}
     \singlespacing
-    {\fontsize{14pt}{16pt}\selectfont\textbf{LAPORAN TUGAS PROYEK UJIAN AKHIR SEMESTER (UAS)}}\\[2mm]
-    {\fontsize{14pt}{17pt}\selectfont\textbf{\color{primaryblue}SISTEM PENGATURAN I (FIE 308)}}\\[6mm]
+    {\large \textbf{LAPORAN PROYEK KELOMPOK}}\\[0.15cm]
+    {\large \textbf{SISTEM PENGATURAN I (FIE 308)}}\\[0.15cm]
+    {\large \textbf{KONTROL PID TANPA PERSAMAAN LAPLACE FUNGSI TRANSFER}}\\[0.15cm]
+    {\large \textbf{(TUGAS UJIAN AKHIR SEMESTER 2026)}}\\[0.2cm]
+    \rule{\textwidth}{1.5pt}\\[0.4cm]
 
-    \rule{\textwidth}{1.5pt}\\[4mm]
-    {\fontsize{13.5pt}{17.5pt}\selectfont\textbf{KONSEP, LANGKAH-LANGKAH PENALAAN EMPIRIS, DAN APLIKASI SISTEM KONTROL PID TANPA PERSAMAAN LAPLACE FUNGSI TRANSFER PADA PENGATURAN KECEPATAN MOTOR / \textit{CRUISE CONTROL} (1500 RPM)}}\\[3mm]
-    \rule{\textwidth}{1.5pt}\\[8mm]
+    {\large \textbf{Topik 3: Pengaturan Kecepatan Motor / \textit{Cruise Control} (1500 RPM)}}\\[0.15cm]
+    {\normalsize (Konsep, Langkah-Langkah Penalaan Empiris \textit{Black-Box}, Simulasi, dan Implementasi Mikrokontroler)}\\[0.3cm]
+    {\large Kelompok: Topik 3}\\[0.55cm]
 
-    % Segel Akademis S1 Fisika UNAIR (TikZ)
-    \begin{tikzpicture}[scale=0.9]
-        \draw[line width=2.2pt, unairblue] (0,0) circle (1.75cm);
-        \draw[line width=1.1pt, unairgold] (0,0) circle (1.58cm);
-        \fill[unairblue!8] (0,0) circle (1.55cm);
-        \node at (0, 0.55) {\fontsize{18pt}{20pt}\selectfont\textbf{\color{unairblue}$\mathbf{\Psi}$}};
-        \draw[line width=1.1pt, unairgold] (-0.95, 0.05) -- (0.95, 0.05);
-        \node at (0, -0.32) {\fontsize{8.5pt}{10pt}\selectfont\textbf{\color{primaryblue}S1 FISIKA}};
-        \node at (0, -0.68) {\fontsize{7.2pt}{8.5pt}\selectfont\textbf{\color{unairblue}FST UNAIR}};
-        \node at (0, -1.02) {\fontsize{6.8pt}{8pt}\selectfont\textbf{\color{unairgold}1954}};
-    \end{tikzpicture}\\[7mm]
+    % Logo Resmi Universitas Airlangga
+    \includegraphics[width=4.6cm,height=4.6cm,keepaspectratio]{logo-unair.png}\\[0.55cm]
 
-    {\fontsize{10.5pt}{13pt}\selectfont\textbf{Dosen Pengampu:}}\\[1mm]
-    {\fontsize{10.5pt}{13pt}\selectfont Dr.\ Imam Sapuan, M.Si.\ \&\ Yhosep Gita Yhun Yhuwana, M.Si.}\\[6mm]
-
-    {\fontsize{10.5pt}{13pt}\selectfont\textbf{Disusun Oleh: KELOMPOK TOPIK 3 (KECEPATAN MOTOR / \textit{CRUISE CONTROL})}}\\[2mm]
-    \small
-    \begin{tabular}{ll}
-        \textbf{Caroline Putri Kadri}          & NIM.\ 182241052 \\
-        \textbf{Naufal Lutfian Hakim}          & NIM.\ 182241015 \\
-        \textbf{Hendra Maulana}                & NIM.\ 182241043 \\
-        \textbf{Fahrunnisak Lailatul Isnaini}  & NIM.\ 182231066 \\
-        \textbf{Dina Renanti Sitompul}         & NIM.\ 182241038 \\
-        \textbf{Dwi Safaatin}                  & NIM.\ 182241025 \\
-        \textbf{Muhammad Azzam Rahmadani}      & NIM.\ 182221041 \\
+    {\normalsize \textbf{Disusun Oleh:}}\\[0.25cm]
+    {\normalsize
+    \begin{tabular}{l l}
+        182241052 & Caroline Putri Kadri \\[0.1cm]
+        182241015 & Naufal Lutfian Hakim \\[0.1cm]
+        182241043 & Hendra Maulana \\[0.1cm]
+        182231066 & Fahrunnisak Lailatul Isnaini \\[0.1cm]
+        182241038 & Dina Renanti Sitompul \\[0.1cm]
+        182241025 & Dwi Safaatin \\[0.1cm]
+        182221041 & Muhammad Azzam Rahmadani \\
     \end{tabular}
+    }\\[0.55cm]
+
+    {\normalsize \textbf{Dosen Pengampu:}}\\[0.18cm]
+    {\normalsize
+    Dr.\ Imam Sapuan, M.Si.\\
+    Yhosep Gita Yhun Yhuwana, M.Si.\\[0.45cm]
+    }
 
     \vfill
-    {\fontsize{11.5pt}{14pt}\selectfont\textbf{PROGRAM STUDI S1 FISIKA --- DEPARTEMEN FISIKA}}\\[1mm]
-    {\fontsize{11.5pt}{14pt}\selectfont\textbf{FAKULTAS SAINS DAN TEKNOLOGI --- UNIVERSITAS AIRLANGGA}}\\[1mm]
-    {\fontsize{11.5pt}{14pt}\selectfont\textbf{SURABAYA --- DESEMBER 2026}}
+
+    {\normalsize \textbf{PROGRAM STUDI S-1 FISIKA}}\\[0.08cm]
+    {\normalsize \textbf{DEPARTEMEN FISIKA}}\\[0.08cm]
+    {\normalsize \textbf{FAKULTAS SAINS DAN TEKNOLOGI}}\\[0.08cm]
+    {\normalsize \textbf{UNIVERSITAS AIRLANGGA}}\\[0.08cm]
+    {\normalsize \textbf{SURABAYA}}\\[0.08cm]
+    {\normalsize \textbf{2026}}
 \end{center}
 \end{titlepage}
 
